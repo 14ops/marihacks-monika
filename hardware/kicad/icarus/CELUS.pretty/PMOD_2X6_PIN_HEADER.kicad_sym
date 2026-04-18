@@ -1,0 +1,23 @@
+# Icarus v2.0 - PMOD Header Footprint
+# This file defines a 2×6 pin header (PMOD-compatible) footprint
+
+(kicad_symbol (version 20211014) (generator "kicad_symbol_editor")
+  (symbol "PMOD_2X6_PIN_HEADER" (pin_numbers hide) (in_bom yes) (on_board yes)
+    (property "Reference" "J" (at 0 0 0) (effects (font (size 1.27 1.27))) (hide no))
+    (property "Value" "PMOD_2X6" (at 0 0 0) (effects (font (size 1.27 1.27))) (hide no))
+    (property "Footprint" "Pin Header_Straight:Pin Header_2x06_P2.54mm_Vertical" (at 0 0 0) (effects (font (size 1.27 1.27))) (hide no))
+    (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (pin passive NoConnect (at 0 -2.54 90) (length 2.54) (name "1") (number "1"))
+    (pin passive NoConnect (at 0 -5.08 90) (length 2.54) (name "2") (number "2"))
+    (pin passive NoConnect (at 0 -7.62 90) (length 2.54) (name "3") (number "3"))
+    (pin passive NoConnect (at 0 -10.16 90) (length 2.54) (name "4") (number "4"))
+    (pin passive NoConnect (at 0 -12.7 90) (length 2.54) (name "5") (number "5"))
+    (pin passive NoConnect (at 0 -15.24 90) (length 2.54) (name "6") (number "6"))
+    (pin passive NoConnect (at 0 2.54 270) (length 2.54) (name "7") (number "7"))
+    (pin passive NoConnect (at 0 5.08 270) (length 2.54) (name "8") (number "8"))
+    (pin passive NoConnect (at 0 7.62 270) (length 2.54) (name "9") (number "9"))
+    (pin passive NoConnect (at 0 10.16 270) (length 2.54) (name "10") (number "10"))
+    (pin passive NoConnect (at 0 12.7 270) (length 2.54) (name "11") (number "11"))
+    (pin passive NoConnect (at 0 15.24 270) (length 2.54) (name "12") (number "12"))
+  )
+)

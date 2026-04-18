@@ -1,0 +1,19 @@
+menu "ESP32-C6 Companion (SPI3)"
+
+    config MONIKA_COMPANION_MOCK
+        bool "Mock companion (skip real SPI)"
+        default y
+        help
+            When enabled the companion driver skips SPI3 bus initialisation
+            and returns canned responses.  Useful for builds that run on the
+            host or without the C6 companion board attached.
+
+    config MONIKA_C6_SPI_CLK_HZ
+        int "C6 companion SPI clock speed (Hz)"
+        default 20000000
+        depends on !MONIKA_COMPANION_MOCK
+        help
+            SPI clock frequency for the ESP32-P4 ↔ ESP32-C6 link.
+            Default 20 MHz; lower this if the PCB trace is long or noisy.
+
+endmenu

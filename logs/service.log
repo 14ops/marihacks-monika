@@ -1,0 +1,10 @@
+2026-03-29 21:48:56,526 [INFO] JustMonikaService: Starting Just Monika 24/7 AI Companion Service
+2026-03-29 21:48:56,526 [CRITICAL] JustMonikaService: Fatal error in service: MonikaPipeline.__init__() got an unexpected keyword argument 'model'
+Traceback (most recent call last):
+  File "C:\Users\Seth\just-monika\just-monika\service\run_service.py", line 40, in main
+    pipeline = MonikaPipeline(
+        ollama_url="http://host.docker.internal:11434/v1",  # Will work when using Docker
+        model="llama3.1:8b",
+        aux_model="phi3:mini",
+    )
+TypeError: MonikaPipeline.__init__() got an unexpected keyword argument 'model'

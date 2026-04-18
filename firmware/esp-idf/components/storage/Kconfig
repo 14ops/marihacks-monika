@@ -1,0 +1,19 @@
+menu "Storage (SDMMC / eMMC)"
+
+    config MONIKA_STORAGE_MOCK
+        bool "Mock storage (skip real SDMMC init)"
+        default y
+        help
+            When enabled the storage driver skips SDMMC host initialisation
+            and FAT mount.  storage_read_model() fills the caller's buffer
+            with 0xFF bytes.  Useful for host builds and CI runs without a
+            physical card.
+
+    config MONIKA_MODEL_PATH
+        string "Model file path on SD card"
+        default "/sdcard/models/whisper.tflite"
+        help
+            Absolute VFS path to the primary inference model file.
+            storage_read_model() opens this path when mock mode is disabled.
+
+endmenu

@@ -1,0 +1,173 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "e380a0ca-a48e-444c-8d94-a4a5da7e35c7")
+	(paper "A3")
+	(title_block
+		(title "Display and Camera Interfaces")
+		(date "2026/03/26")
+		(rev "2.0")
+		(comment 1 "Icarus v2.0 - ADR-003 Three-Brain Architecture")
+		(comment 2 "shihabelal14@gmail.com")
+		(comment 3 "just-monika")
+	)
+	(lib_symbols)
+
+	(text "Display & Camera Interfaces"
+		(exclude_from_sim no)
+		(at 30 20 0)
+		(effects
+			(font (size 3.81 3.81))
+			(justify left bottom)
+		)
+		(uuid "31a68648-f3eb-4417-99e9-f1e5091c96dd")
+	)
+	(text "--- MIPI-DSI Display (ST7789 TFT) ---"
+		(exclude_from_sim no)
+		(at 30 35 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "de630e62-c006-4024-9ee4-d71da44a8991")
+	)
+	(text "J31 (24-pin FPC) - 3 differential pairs: D0, D1, CK"
+		(exclude_from_sim no)
+		(at 35 43 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "2c30387f-541e-4ab4-8593-41a0b0211e07")
+	)
+	(text "100 ohm differential, length-matched within 10 mils"
+		(exclude_from_sim no)
+		(at 35 49 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "cd4e0ce8-b0ad-42b5-a2a3-d7953a134fc1")
+	)
+	(text "Resolution: 240x320 (portrait) or 320x240 (landscape)"
+		(exclude_from_sim no)
+		(at 35 55 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "6da6ab60-b65e-4fef-a40f-c9e2de9859bb")
+	)
+	(text "SPI fallback: 4-wire (CS, CLK, MOSI, MISO)"
+		(exclude_from_sim no)
+		(at 35 61 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "99b05445-9d7f-436b-8d7a-c9a66942f1ef")
+	)
+	(text "--- MIPI-CSI Camera (OV2640) ---"
+		(exclude_from_sim no)
+		(at 30 80 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "cd5cfa6c-6a76-47fa-abe6-12c52b41bd5b")
+	)
+	(text "J32 (24-pin FPC) - 3 differential pairs: D0, D1, CK"
+		(exclude_from_sim no)
+		(at 35 88 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "119935cc-1484-4d2e-a358-ae6d08ba16bb")
+	)
+	(text "100 ohm differential, length-matched within 10 mils"
+		(exclude_from_sim no)
+		(at 35 94 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "847f5252-b02f-45d3-ae28-4ec9b271567c")
+	)
+	(text "2MP sensor, synchronous with P4 CSI controller"
+		(exclude_from_sim no)
+		(at 35 100 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "81a77697-a97a-4457-bead-31b43cab5372")
+	)
+	(text "--- Touch Input ---"
+		(exclude_from_sim no)
+		(at 30 118 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "b670f497-c39d-450b-8f4d-7d338efe3642")
+	)
+	(text "U42 (TTP223) - Capacitive touch sensor on GPIO3"
+		(exclude_from_sim no)
+		(at 35 126 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "b64d87c6-7486-4390-8f80-7c675476d4e1")
+	)
+	(text "--- Power ---"
+		(exclude_from_sim no)
+		(at 30 140 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "d7f03162-1ac5-4b0e-a3ab-f06cf566fab4")
+	)
+	(global_label "+3V3"
+		(shape input)
+		(at 35 150 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "a1aec72a-9c5b-4b6a-97e4-eb306d532b6e")
+		(property "Intersheetref" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+	)
+	(global_label "+1V8_FPGA"
+		(shape input)
+		(at 35 156 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "567e87b5-9020-4822-b1ab-d1757a1b6b65")
+		(property "Intersheetref" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+	)
+	(global_label "GND"
+		(shape input)
+		(at 35 162 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "195540a0-0922-4e69-a04a-c37b1fdd5296")
+		(property "Intersheetref" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+	)
+)

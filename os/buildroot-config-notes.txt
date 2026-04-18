@@ -1,0 +1,42 @@
+# Buildroot Configuration Notes for MonikaOS
+# These are the key BR2_ config options to set
+
+# Target
+BR2_aarch64=y
+BR2_cortex_a76=y  # adjust per actual Icarus SoC
+
+# Toolchain
+BR2_TOOLCHAIN_BUILDROOT_GLIBC=y
+BR2_TOOLCHAIN_BUILDROOT_CXX=y
+
+# Kernel
+BR2_LINUX_KERNEL=y
+BR2_LINUX_KERNEL_CUSTOM_VERSION=y
+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="6.6"  # LTS
+BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
+
+# Filesystem
+BR2_TARGET_ROOTFS_SQUASHFS=y
+BR2_TARGET_ROOTFS_SQUASHFS_4_0=y
+
+# Init
+BR2_INIT_SYSTEMD=n
+BR2_PACKAGE_S6=y
+BR2_PACKAGE_S6_RC=y
+
+# Python (minimal)
+BR2_PACKAGE_PYTHON3=y
+BR2_PACKAGE_PYTHON3_PIP=y
+
+# Key packages to add via custom buildroot packages:
+# - llama.cpp (custom package, compile from source with NEON)
+# - whisper.cpp (custom package)
+# - piper-tts (custom package)
+# - ollama (custom package, Go binary)
+
+# Disable unnecessary
+BR2_PACKAGE_WIRELESS_TOOLS=n
+BR2_PACKAGE_WPA_SUPPLICANT=n
+BR2_PACKAGE_BLUEZ5_UTILS=n
+BR2_PACKAGE_ALSA_UTILS=n
+BR2_PACKAGE_XORG7=n

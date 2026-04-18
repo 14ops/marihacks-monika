@@ -1,0 +1,229 @@
+mnt/just-monika/firmware/llm.py:4:NOTE: This module is from the v1 (Orange Pi CM5 / RK3588S NPU) firmware.
+mnt/just-monika/firmware/llm.py:264:            Path("/data/models"),          # NVMe/SATA data partition
+mnt/just-monika/config/STASIS_DESCRIPTION.md:11:This is not a Raspberry Pi running a chatbot, and it's not a carrier board for an off-the-shelf compute module. Icarus v2.0 is a ground-up custom PCB with three heterogeneous processors coordinated by custom firmware:
+mnt/just-monika/hardware/v1-archive/docs/FAB-CHECKLIST-v1.md:1:# Icarus Carrier Board — Fab-Ready Deploy Checklist
+mnt/just-monika/hardware/v1-archive/docs/FAB-CHECKLIST-v1.md:4:**Board:** Icarus (Orange Pi CM5 Carrier)  
+mnt/just-monika/hardware/v1-archive/docs/FAB-CHECKLIST-v1.md:6:**SoC:** RK3588S (8GB/32GB)  
+mnt/just-monika/hardware/v1-archive/docs/FAB-CHECKLIST-v1.md:13:- [ ] Download Orange Pi CM5 base board schematic from official download page
+mnt/just-monika/hardware/v1-archive/docs/FAB-CHECKLIST-v1.md:14:- [ ] Download RK3588S datasheet/TRM from Rockchip
+mnt/just-monika/hardware/v1-archive/docs/FAB-CHECKLIST-v1.md:17:- [ ] Read CM5 base board schematic end-to-end before modifying
+mnt/just-monika/hardware/v1-archive/docs/FAB-CHECKLIST-v1.md:27:- [ ] Create `display_io.kicad_sch`: HDMI connector + ESD protection + decoupling + I2C OLED header
+mnt/just-monika/hardware/v1-archive/docs/FAB-CHECKLIST-v1.md:31:- [ ] Wire all sheets to CM5 B2B signals via global labels
+mnt/just-monika/hardware/v1-archive/docs/FAB-CHECKLIST-v1.md:40:- [ ] Verify I2S_SDI has level shifter (3.3V INMP441 → 1.8V CM5)
+mnt/just-monika/hardware/v1-archive/docs/FAB-CHECKLIST-v1.md:43:- [ ] Verify HDMI differential pairs routed correctly
+mnt/just-monika/hardware/v1-archive/docs/FAB-CHECKLIST-v1.md:44:- [ ] Verify B2B connector footprints match Orange Pi CM5 exactly
+mnt/just-monika/hardware/v1-archive/docs/FAB-CHECKLIST-v1.md:58:- [ ] Place mounting holes: 4x M2.5 at corners + CM5 mounting holes aligned
+mnt/just-monika/hardware/v1-archive/docs/FAB-CHECKLIST-v1.md:59:- [ ] Place B2B connectors: match CM5 bottom-view mounting pattern exactly
+mnt/just-monika/hardware/v1-archive/docs/FAB-CHECKLIST-v1.md:60:- [ ] Define keepout zone above B2B for CM5 module + heatsink clearance
+mnt/just-monika/hardware/v1-archive/docs/FAB-CHECKLIST-v1.md:65:- [ ] Place HDMI connector: board edge, short traces from B2B
+mnt/just-monika/hardware/v1-archive/docs/FAB-CHECKLIST-v1.md:66:- [ ] Route HDMI differential pairs: 100Ω impedance, length matched
+mnt/just-monika/hardware/v1-archive/docs/FAB-CHECKLIST-v1.md:92:- [ ] Add fab note: "100Ω differential for HDMI, 90Ω differential for USB"
+mnt/just-monika/hardware/v1-archive/docs/FAB-CHECKLIST-v1.md:104:- [ ] Order HDMI Type-A connector
+mnt/just-monika/hardware/v1-archive/docs/FAB-CHECKLIST-v1.md:116:- [ ] Power on WITHOUT CM5 — measure 5V rail
+mnt/just-monika/hardware/v1-archive/docs/FAB-CHECKLIST-v1.md:121:- [ ] Insert Orange Pi CM5 module onto B2B connectors
+mnt/just-monika/hardware/v1-archive/docs/FAB-CHECKLIST-v1.md:125:- [ ] Verify `lsblk` shows NVMe/SATA SSD
+mnt/just-monika/hardware/v1-archive/docs/FAB-CHECKLIST-v1.md:131:- [ ] Test HDMI: Connect monitor, verify display output
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:1:# DESIGN HANDOFF: Icarus Carrier Board
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:2:**Orange Pi CM5 Custom Carrier for Just Monika AI Companion**
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:14:2. [Pin Mapping — CM5 to Icarus Peripherals](#2-pin-mapping--cm5-to-icarus-peripherals)
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:26:The Orange Pi CM5 uses **three 100-pin DF40C-100DP-0.4V(51) B2B connectors** at 0.4mm pitch. Signal assignments below reflect interface groupings; **exact pin numbers must be confirmed against Orange Pi CM5 official schematic (PENDING)**.
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:32:| **SATA_0 / PCIe 2.0** | TX/RX | 4 | M.2 Key M NVMe or SATA SSD interface |
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:39:| **HDMI 2.1 / eDP 1.3** | TX | 6 | Primary display output (HDMI preferred for Constellation UI) |
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:60:## 2. Pin Mapping — CM5 to Icarus Peripherals
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:63:| Signal | CM5 Pin | CM5 Level | Icarus Component | Icarus Level | Connection |
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:73:- **INMP441:** MEMS PDM microphone, 3.3V supply. **PDM output = 3.3V logic** → requires level shifter to 1.8V input on CM5.
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:74:  - Alternative: Use direct PDM input on RK3588S (if available on JP3), bypassing shifter.
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:75:  - **ACTION:** Confirm CM5 PDM pin availability; if present, use PDM mode directly (no I2S_SDI shifter needed).
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:76:- **Shifter:** TI SN74LVC245 (octal, low-power) in 3.3V domain. Powered by CM5 3.3V output.
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:79:| Signal | CM5 Pin | Level | Icarus Component | Address | Pull-ups |
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:86:- SSD1306: 128×64 pixels, SPI/I2C selectable (use I2C). Powered by 3.3V from CM5.
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:87:- Pull-ups: 4.7kΩ resistors on PCB, sourced from CM5 3.3V output.
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:91:| Signal | CM5 Pin | Level | Icarus Component | Purpose | Interface |
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:99:- CM5 GPIO (3.3V) → **74AHCT1G125 level shifter** (single gate, 3.3V→5V) → 470Ω series resistor → WS2812B DIN.
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:105:- TTP223: Single-button capacitive sensor. Output is open-drain → can tie directly to CM5 GPIO with internal pull-up enabled.
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:109:- PWM input on 5V fan → require level shift from CM5 3.3V GPIO.
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:113:### 2.4 HDMI Output (Constellation UI Display)
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:114:| Signal | CM5 Pin | Level | Icarus Connector | Notes |
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:116:| HDMI 2.1 D+/D- | JP2-? | LVDS (low-voltage) | HDMI Type-A connector (standard) | Standard 19-pin HDMI male, on PCB edge |
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:117:| DDC (I2C SDA/SCL) | JP2-? | 3.3V | HDMI pins 16/17 | Pull-ups on HDMI cable (typically) |
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:118:| CEC (optional) | JP2-? | 3.3V | HDMI pin 13 | Not required for initial design |
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:120:**HDMI Path:**
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:121:- RK3588S HDMI output is LVDS-based, requires no external swing adjustment.
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:122:- HDMI connector type: **Type-A male, flush-mount or right-angle (TBD based on PCB layout)**.
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:123:- Impedance: 100Ω differential for HDMI data, 100Ω for clock.
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:142:| Signal | CM5 Pin | Level | Icarus Component | Icarus Pin |
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:151:- Baud rate: auto-detected or fixed at 1,500,000 bps (bootloader default for RK3588S).
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:155:| Signal | CM5 Pin | Level | Icarus Connector | Notes |
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:161:- **Primary:** M.2 2280 (22mm × 80mm) NVMe SSD via PCIe 2.0 (×4 lanes = 250 MB/s).
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:163:  - 3.3V power supply to M.2 module from CM5 3.3V rail.
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:164:- **Alternative:** SATA III if NVMe unavailable (e.g., legacy SSD). Separate mechanical design required.
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:168:| Signal | CM5 Pin | Level | Header Pin | Notes |
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:177:- PWM frequency: typically 25 kHz (CM5 can generate via GPIO or dedicated PWM pin).
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:180:| Signal | CM5 Pin | Level | Icarus Component | Notes |
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:186:- Single-button capacitive sensor IC, 2.4–5.5V supply (use 3.3V from CM5).
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:212:- **CM5 SOM:** 5V input via B2B connector (JP1), max 1800mA.
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:216:- **HDMI Connector:** ~0.1W (passive).
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:221:- Ceramic capacitors (10µF + 1µF) on CM5 side and near each active consumer (MAX98357A, fan).
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:225:**Source:** CM5 SOM output, max 600mA.
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:235:**Total 3.3V budget:** ~35–40mA typical, well within 600mA CM5 output.
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:239:- No additional inductor or DC-DC needed; CM5 output is clean.
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:241:### 3.4 1.8V Rail (CM5 I/O Reference)
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:242:**Source:** CM5 SOM output, max 600mA.
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:247:- **RK3588S internal I/O buffers:** already accounted in CM5 budget.
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:251:- This rail is typically clean from CM5; minimal filtering required.
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:257:| **CM5 SOM** | 5V | 2000mA | 2400mA | 10.0W | 12.0W | RK3588S @ full load, Mali-G610, NPU |
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:267:| **SYSTEM TOTAL** | — | 2.2A (5V) | 3.6A (5V) | **11.1W** | **18.2W** | Peak occurs: CM5 + speaker + LEDs + fan simultaneous |
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:271:- **CM5 is the main load:** ~12W peak is ~67% of system budget.
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:276:- **No special sequencing required:** CM5 handles its own internal rails; external 5V, 3.3V, 1.8V are passive outputs from SOM.
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:277:- **Soft-start:** CM5 powers on when 5V is applied. No manual startup circuit needed (SOM has internal POR logic).
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:289:| **L1 (Top Signal)** | 0.15mm | Component placement, trace routing, high-speed signals (USB, HDMI) | 0.15mm minimum trace width |
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:301:| **HDMI TX (×3 pairs + clock)** | HDMI 2.1 | 100Ω differential | 0.25mm ± 0.05mm | 0.4mm min to signal | May simplify to 100Ω single-ended if bandwidth allows |
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:308:- **HDMI:** Similar to USB (3 data pairs + clock). Grouped routing, GND guard traces on sides.
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:310:- **Separation:** Keep analog audio (INMP441, MAX98357A) traces ≥5mm from digital high-speed (USB, HDMI) to minimize crosstalk.
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:318:| **CM5 B2B Connectors (JP1, JP2, JP3)** | Exact center or offset per mounting hole pattern (55×40mm) | Mechanical fit with SOM; no tolerance for error | Center of board, aligned with holes |
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:322:| **HDMI Connector** | Right-angle, flush to board edge, or 90° PCB edge connector | Display cable routing | Left or right edge |
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:336:[5V BULK CAP] ... [HDMI or M.2] ... [Barrel Jack]
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:366:- **Loss tangent (Df):** ~0.02 typical (low-loss for USB/HDMI).
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:375:### 5.1 Components on Icarus (Carrier Board)
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:380:| | B2B Connectors (100-pin, 0.4mm pitch) | 3 | DF40C-100DP-0.4V(51) | Hirose | Matches CM5 |
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:381:| | M.2 2280 Key M Socket | 1 | 67910-1410 or equiv | Molex | For NVMe SSD |
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:382:| | HDMI Type-A (19-pin) | 1 | HDMI-A-F-RA (right-angle) | Generic | Video output |
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:399:| | 10µF / 6.3V decoupling | 5 | 10µ 0603 X7R | Generic | Near CM5, MAX98357A, others |
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:406:| | Mechanical Mounting Spacers | 3 | M2.5 hex standoff, nylon | Generic | For CM5 clearance above PCB |
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:411:### 5.2 Components on CM5 SOM (Already Integrated)
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:414:| **Main SoC** | RK3588S | Quad A76 + Quad A55, Mali-G610, 6 TOPS NPU |
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:420:| **USB 2.0 PHY, HDMI PHY, PCIe PHY** | Multiple interface transceivers | Integrated on SOM |
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:433:- **Mounting holes:** 3× M2.5 (aligned with CM5 hole pattern at 55mm × 40mm spacing).
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:446:    │   │  [JP2]      [CM5]      [JP1]         │  │
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:449:    │   │   HDMI)     │ SOM│     Storage)      │  │
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:452:    │   │  100-pin    (NVMe SSD)               │  │
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:471:  TOP:    USB-C (center-right), Barrel Jack (right), HDMI (left)
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:483:| **HDMI** | Type-A 19-pin (right-angle) | Left | Center (y=45mm from top) | Angled outward | 3mm to PCB edge |
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:513:| **R1** | **I2S Level Mismatch (INMP441 3.3V → CM5 1.8V)** | Medium | High | Audio input clipping or data loss | Confirm PDM mode availability on RK3588S; if yes, use PDM directly (no I2S shifter). If no, add SN74LVC245 level shifter (1.8V→3.3V). Test with scope. | HW Lead | In Review |
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:515:| **R3** | **Thermal (CM5 Peak 12W on 5V)** | Medium | Medium | Overheating under sustained load or in sealed enclosure | Ensure 5V supply can deliver 2.4A stable (USB-C 4A is sufficient). Recommend active airflow (5V fan recommended, now in BOM). Heatsink on RK3588S is optional but encouraged. Add thermal simulation for enclosure TBD. | Mech Lead | In Progress |
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:518:| **R6** | **GPIO Availability for LED Ring & Touch** | Low | Medium | Not enough GPIO pins on CM5 for WS2812B + TTP223 + PWM fan + test points | RK3588S has ≥100 GPIO. Confirm allocation in device tree. PWM fan shares pin with LED ring only if multiplexed in firmware (not recommended); provide separate GPIO. Test GPIO matrix in u-boot. | Firmware | Pending Sch. |
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:519:| **R7** | **Power Loss During M.2 Write** | Low | Medium | SSD corruption if 5V rail browns out during NVMe flush | Add 100µF bulk cap at USB-C input to ride through micro-interruptions (< 100ms). Test with load transient (switch LED ring on/off while writing). Monitor 5V rail with scope. Firmware should handle power-loss gracefully (ext4 fsync). | HW + FW | In Progress |
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:520:| **R8** | **HDMI Cable Shorts** | Medium | Low | User connects incompatible adapter; damages HDMI PHY on CM5 | No hardware mitigation (HDMI is standardized). Recommend only certified cables in user docs. Add ESD protection (Schottky clamp) if budget allows (not in BOM, optional). Test with ESD gun (±8kV air discharge per IEC 61000-4-2). | HW + Docs | Pending |
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:522:| **R10** | **WS2812B Timing Sensitivity** | Low | Medium | LED flicker or color shifts due to bitstream jitter | WS2812B requires strict 800kHz ±5% bitrate and sub-µs rise/fall times. Use DMA or hardware SPI on RK3588S (check if available in CM5 device tree). Firmware must disable interrupts during bit transmission. Test timing with logic analyzer. | Firmware | Not Started |
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:524:| **R12** | **Mechanical Fit (B2B Connectors)** | High | Medium | CM5 SOM not mating properly; poor electrical contact | Connectors (DF40C-100DP-0.4V) are spec'd by Orange Pi. Verify exact mounting hole locations (55mm × 40mm, M2.5). Test fit with mechanical proto. Spacers must be exact height (TBD from SOM thickness + standoff height). | Mech Lead | Pending Sch. |
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:527:| **R15** | **Firmware Bring-up Delays** | Low | High | CM5 lacks u-boot/kernel support for Icarus peripherals; delayed time-to-market | RK3588S u-boot/kernel are upstream (mainline Linux support strong). I2S, I2C, GPIO, USB are mature. Peripheral drivers (SSD1306, INMP441, TTP223) are community standard. Worst case: 2–3 weeks driver porting. Recommend starting firmware early. | Firmware | Not Started |
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:533:- [ ] CM5 SOM official schematic and mechanical drawing obtained and reviewed.
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:552:- **Orange Pi CM5 Documentation:** https://github.com/orangepi-xunlong/OrangePiRK3588 (device tree, schematics TBD)
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:553:- **RK3588S Datasheet:** Rockchip official (contact Rockchip for NDA).
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:569:| **CM5** | Orange Pi Compute Module 5 |
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:570:| **Icarus** | Custom Icarus carrier board (this design) |
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:571:| **RK3588S** | Rockchip SoC, quad A76 + quad A55 ARM cores |
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:572:| **NPU** | Neural Processing Unit (6 TOPS on RK3588S) |
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:573:| **eMMC** | Embedded MultiMediaCard (32GB onboard CM5) |
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:574:| **HDMI 2.1** | High-Definition Multimedia Interface rev. 2.1 |
+mnt/just-monika/hardware/v1-archive/docs/DESIGN-HANDOFF-v1.md:579:| **PCIe** | PCI Express (for M.2 NVMe SSD) |
+mnt/just-monika/hardware/ENGINEERING-REVIEW.md:13:Icarus v2.0 is a ground-up custom PCB replacing the original Orange Pi CM5 carrier board design. It integrates three specialized processors — an ESP32-P4 (400MHz RISC-V orchestrator), Google Coral Edge TPU (4 TOPS neural inference), and Lattice ECP5 FPGA (open-source audio DSP + BNN accelerator) — onto a single 100mm × 80mm, 6-layer board.
+mnt/just-monika/hardware/ENGINEERING-REVIEW.md:23:These issues from the original CM5 carrier board review are **no longer applicable** due to the architecture change:
+mnt/just-monika/hardware/ENGINEERING-REVIEW.md:26:**Original:** RK3588S operates at 1.8V I2S; INMP441 outputs at 3.3V. Required level shifters.
+mnt/just-monika/hardware/ENGINEERING-REVIEW.md:30:**Original:** CM5 system drew ~4.4A, exceeding standard USB-C 3A limit.
+mnt/just-monika/hardware/ENGINEERING-REVIEW.md:31:**v2.0 Status:** Total system power estimated at 3-5W (vs. CM5's 8-15W). HUSB238 USB-C PD controller negotiates 5V/9V/12V. Peak 5V rail draw estimated at 2.5A — within TPS563200 3A capability.
+mnt/just-monika/hardware/ENGINEERING-REVIEW.md:33:### ~~CR-2: HDMI Signal Integrity~~ — RESOLVED
+mnt/just-monika/hardware/ENGINEERING-REVIEW.md:34:**Original:** HDMI 2.1 at 12Gbps required precise impedance control.
+mnt/just-monika/hardware/ENGINEERING-REVIEW.md:35:**v2.0 Status:** No HDMI. Display is MIPI-DSI (lower speed, easier routing) or SPI fallback to ST7789 TFT.
+mnt/just-monika/hardware/ENGINEERING-REVIEW.md:186:| 1.0 | 2026-03-14 | Original CM5 carrier board review |
+mnt/just-monika/hardware/ENGINEERING-REVIEW.md:187:| 2.0 | 2026-03-15 | Complete rewrite for Icarus v2.0 three-brain architecture. Resolved all CM5-era issues. Added new v2.0-specific risks and mitigations. Incorporated external engineering review feedback (audio isolation, thermal management, streaming inference, state machine, intent routing). |
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:1:# ADR-002: Icarus Custom Carrier Board for Orange Pi CM5
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:3:**Title:** Icarus Custom Carrier Board Architecture for Just Monika AI Companion  
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:24:**However,** the baseline Orin Nano SOM cost alone consumed ~$293 of the $300 budget, leaving only ~$7 for carrier board, power delivery, audio, display, storage, and mechanical integration. This left the project technically constrained and financially inviable.
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:26:### The Orange Pi CM5 Opportunity
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:28:Parallel evaluation of the **Orange Pi CM5** (RK3588S-based System-on-Module) revealed a 3.4× cost advantage:
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:30:| Component | Jetson Orin Nano | Orange Pi CM5 | Savings |
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:35:The CM5 provides:
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:42:This pivot maintains or exceeds AI performance while freeing $215 in budget for professional carrier board design, audio subsystem, display output, power regulation, and integrated debugging infrastructure.
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:49:- **Persistent storage:** NVMe SSD for quantized models (Qwen 1.8B, Phi-3 3.8B, etc.)
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:50:- **Extensible UI:** Optional HDMI output for constellation/web UI visualization (Three.js)
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:58:**We will design and fabricate a custom carrier board (Icarus) for the Orange Pi CM5, integrating:**
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:68:| **Storage** | SATA III | NVMe M.2 2242-2280 | SSD for model persistence, PCIe bridge |
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:76:| **HDMI Output** | TI SN65DSI86 | DSI-to-HDMI bridge for external display (Constellation UI) |
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:83:- **Cortex-A76/A55 CPUs, Mali-G610 GPU, RK3588S NPU** — native silicon
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:87:- **USB 3.0/2.0 phys, HDMI 2.1 phy** — available on B2B connectors
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:88:- **Power input management** — CM5 accepts 5V MAX 1800mA
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:95:4. **NVMe/SATA bridge:** PCIe-to-SATA or direct M.2 slot with signal routing
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:107:### Option A: CM5 on Official Base Board + HAT Stack
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:109:**Use the official Orange Pi CM5 base board + additional HAT modules for audio/display.**
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:117:- Official base board is $40–50 (Orange Pi CM5 pad)
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:121:- No HDMI bridge; display output limited
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:130:### Option B: Custom Carrier Board (Icarus) — **SELECTED**
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:132:**Design and manufacture a single, integrated PCB carrier board that houses power, audio, I/O, and thermal infrastructure.**
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:136:- **Budget-capable:** Frees $170+ for NVMe SSD, enclosure, active cooling
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:141:- **Extensible I/O:** HDMI output, future sensor headers, CAN/RS485 connectors
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:150:**Verdict:** **SELECTED.** Aligns with Hack Club's engineering philosophy (hands-on, educational, cost-conscious) and unlocks the CM5 cost advantage.
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:156:**Proceed with a custom Jetson Orin Nano carrier board to recoup design investment.**
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:176:| Dimension | Jetson Path | CM5 + Icarus | Winner |
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:178:| **SOM Cost** | $293 | $85 | CM5 ✓ |
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:179:| **Budget Remaining** | $7 | $215 | CM5 ✓ |
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:180:| **Peak AI Throughput** | 262 tok/s (FP32) | 168.5 tok/s (W8a8) | Jetson (but quantized models on CM5 sufficient) |
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:181:| **Reasoning Throughput (1.8B)** | N/A | 10.9 tok/s (on-device) | CM5 practical ✓ |
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:182:| **Audio Capability** | USB-dependent | Integrated I2S codec | CM5 ✓ |
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:183:| **Storage Options** | Limited | Full NVMe support | CM5 ✓ |
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:184:| **Thermal Design** | Passive only | Active + passive | CM5 ✓ |
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:185:| **Debug Experience** | UART adapter needed | Onboard CP2102N | CM5 ✓ |
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:186:| **Form Factor** | 130×77mm (Orin) | ~90×100×45mm (with heatsink) | CM5 ✓ |
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:187:| **Educational Value** | Black-box | Transparent, teachable design | CM5 ✓ |
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:188:| **Production Cost @ 100 units** | $293 + $35–45 | $85 + $25–35 | CM5 ✓ |
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:191:**Conclusion:** CM5 + Icarus carrier offers 3.4× better cost efficiency, superior audio/storage/thermal integration, and strong reasoning performance on quantized models. It enables a complete, shippable product within budget.
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:197:The Orange Pi CM5 exposes signals via 3× 100-pin B2B connectors (DF40C-100DP-0.4V(51), 0.4 mm pitch). Icarus carrier board PCB mates directly to these connectors.
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:203:| **B2B-1 (DP/USB-C)** | TYPE-C, USB 2.0 ×3, DP 1.4, eDP 1.3 | USB-C power input, DP → HDMI bridge |
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:204:| **B2B-2 (HDMI/Storage)** | HDMI 2.1, uSD, SATA III/PCIe 2.0, USB 3.0, SPI, I2C | SPI for fan PWM, I2C for OLED/touch, SATA for NVMe |
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:211:I2S Bus (RK3588 I2S0 or I2S1):
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:218:  - MCLK (from RK3588, ~12.288 MHz or 24.576 MHz)
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:240:  - Logic level shift 3.3V → 5V on carrier board
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:248:  - M.2 2242/2280 NVMe SSD socket on carrier
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:249:  - Jumper/strap select between SATA and PCIe (RK3588 supports both)
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:255:UART0 or UART2 (RK3588 native):
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:261:  - Baud rate: 1500000 (default RK3588 bootloader)
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:283:| **Simultaneous SATA + USB 3.0** | RK3588 has 1 lane of each | Board strap/jumper to select; cannot use both simultaneously |
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:292:- **Maximum draw:** 1800 mA (CM5 rated input)
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:299:| **VDD_SYS (RK3588)** | 5.0V | 1.2 A | 1.5 A | **Input (no regulation)** |
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:312:2. **SOM bypass:** 10 µF × 4 ceramic near CM5 B2B connectors
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:323:| **RK3588S** | ~0.5W (idle) | 8–12W (peak) | Heatsink required | Mali-G610 is main power draw |
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:347:3. **Single-supplier risk:** Dependent on Orange Pi CM5 availability and Rockchip RK3588S production (currently stable).
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:349:5. **Limited CUDA ecosystem:** RK3588S uses Rockchip RKLLM (proprietary) instead of TensorRT; fewer pre-optimized models available.
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:359:| **RKLLM model support** | Maintain compatibility with Qwen 1.8B (W8a8), TinyLLAMA 1.1B, Phi-3 3.8B (all validated on RK3588) |
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:366:### High-Speed Signals (SATA, USB 3.0, HDMI)
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:376:- **MCLK:** <50 pF trace loading from RK3588 to audio codec and MAX98357A
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:378:- **Clock source:** RK3588 internal PLL, no external oscillator (simplifies design)
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:384:- **Shielded connectors:** USB-C, HDMI use shielded connectors with 360° contact
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:397:- [ ] **Reference design audit:** Cross-check Orange Pi CM5 official base board schematic, RK3588S datasheet I2S timing
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:410:- [ ] **CM5 boot test:** Flashing OS image via MASKROM mode, serial console on CP2102N
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:413:- [ ] **Storage integration:** NVMe M.2 SSD mount, SATA enumeration, filesystem integrity
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:431:- **Orange Pi CM5:** https://orangepi.org/  
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:432:- **RK3588S SoC:** Rockchip datasheet (available via Orange Pi)  
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:446:All measurements: W8a8 (8-bit weight, 8-bit activation) quantization on RK3588.
+mnt/just-monika/hardware/v1-archive/docs/ADR-002-icarus-cm5-carrier.md:454:- **Firmware (Device-tree):** `/firmware/device-tree/rk3588-icarus-cm5.dts`
+mnt/just-monika/hardware/v1-archive/docs/ADR-001-custom-jetson-carrier.md:1:# ADR-001: Custom Jetson Orin Nano Carrier Board Based on Antmicro Open-Source Reference
+mnt/just-monika/hardware/v1-archive/docs/ADR-001-custom-jetson-carrier.md:11:The original design used an Orange Pi 5 (RK3588S) with a custom GPIO hat. The decision to upgrade to a Jetson Orin Nano Super (67 TOPS CUDA GPU) for dramatically better LLM inference was made. Rather than using NVIDIA's reference carrier board with a hat on top, we will fork the Antmicro open-source Jetson Orin Baseboard (Apache-2.0 licensed, KiCad 9.x) and strip it down to only what Monika needs, then add our audio/display/LED circuits directly onto the carrier.
+mnt/just-monika/hardware/v1-archive/docs/ADR-001-custom-jetson-carrier.md:17:| `som.kicad_sch` | 260-pin SODIMM connector, SOM interface | High | **YES — core** |
+mnt/just-monika/hardware/v1-archive/docs/ADR-001-custom-jetson-carrier.md:21:| `hdmi.kicad_sch` | Micro HDMI output | Medium | **REMOVE** |
+mnt/just-monika/hardware/v1-archive/docs/ADR-001-custom-jetson-carrier.md:29:Fork the Antmicro Jetson Orin Baseboard and create a stripped-down custom carrier board ("Monika Board") with the following architecture:
+mnt/just-monika/hardware/v1-archive/docs/ADR-001-custom-jetson-carrier.md:32:1. **SOM SODIMM interface** — 260-pin DDR4 SODIMM socket, all power/signal routing
+mnt/just-monika/hardware/v1-archive/docs/ADR-001-custom-jetson-carrier.md:35:4. **M.2 Key M** — NVMe SSD boot drive (PCIe x4)
+mnt/just-monika/hardware/v1-archive/docs/ADR-001-custom-jetson-carrier.md:42:2. **HDMI output** — No display output needed (headless AI)
+mnt/just-monika/hardware/v1-archive/docs/ADR-001-custom-jetson-carrier.md:84:| Hackathon impression | Very high — "I designed the carrier board" |
+mnt/just-monika/hardware/v1-archive/docs/ADR-001-custom-jetson-carrier.md:88:**Cons:** Tight budget ($7 margin), 4+ layer PCB required, SODIMM routing complexity, risk of frying $249 module
+mnt/just-monika/hardware/v1-archive/docs/ADR-001-custom-jetson-carrier.md:104:Option B wins because the Antmicro reference gives us a proven, tested foundation for the hard parts (SODIMM routing, power sequencing, signal integrity) while letting us customize everything else. The risk is manageable because:
+mnt/just-monika/hardware/v1-archive/docs/ADR-001-custom-jetson-carrier.md:108:3. We're removing complexity (HDMI, Ethernet, USB3, cameras), not adding it to the critical paths
+mnt/just-monika/hardware/v1-archive/docs/ADR-001-custom-jetson-carrier.md:115:| Signal | SODIMM Pin | Function | Connected To |
+mnt/just-monika/hardware/v1-archive/docs/ADR-001-custom-jetson-carrier.md:128:| PCIE0 x4 | TBD | PCIe Gen3 | M.2 Key M (NVMe SSD) |
+mnt/just-monika/hardware/v1-archive/docs/ADR-001-custom-jetson-carrier.md:149:- If the carrier board fails, turnaround for rev 2 may not fit the timeline
+mnt/just-monika/hardware/v1-archive/docs/ADR-001-custom-jetson-carrier.md:152:- Exact SODIMM pin numbers (cross-reference with NVIDIA Jetson Orin Nano design guide DG-10931-001)
+mnt/just-monika/hardware/v1-archive/docs/ADR-001-custom-jetson-carrier.md:159:1. [ ] Download NVIDIA Jetson Orin Nano Design Guide (DG-10931-001) for exact SODIMM pinout
+mnt/just-monika/hardware/v1-archive/docs/ADR-001-custom-jetson-carrier.md:160:2. [ ] Fork Antmicro repo, delete hdmi/ethernet/csi/usb3 schematic sheets
+mnt/just-monika/hardware/v1-archive/docs/ADR-001-custom-jetson-carrier.md:169:11. [ ] Order SODIMM socket and all components
+mnt/just-monika/hardware/ADR-003-icarus-v2-three-brain.md:13:The CM5 carrier board approach (ADR-002) proved economically and technically unfeasible:
+mnt/just-monika/hardware/ADR-003-icarus-v2-three-brain.md:15:- **Cost:** CM5 module alone was $85, plus $40+ for the custom carrier PCB and complex 300-pin B2B connectors
+mnt/just-monika/hardware/ADR-003-icarus-v2-three-brain.md:16:- **Integration:** Dual software stacks (Linux on RK3588S + ESP32 firmware) created maintenance burden
+mnt/just-monika/hardware/ADR-003-icarus-v2-three-brain.md:51:**A) Keep CM5 Carrier + Add ESP32-S3 WiFi Module**
+mnt/just-monika/hardware/ADR-003-icarus-v2-three-brain.md:52:- Retain RK3588S, add WiFi 6 via secondary module
+mnt/just-monika/hardware/ADR-003-icarus-v2-three-brain.md:53:- Rejected: Still $85+ CM5, dual stacks, no cost savings, added complexity
+mnt/just-monika/hardware/ADR-003-icarus-v2-three-brain.md:68:- **Cost:** ~$90 total component cost (vs. $85 for CM5 alone) → **40% cheaper full system**
+mnt/just-monika/hardware/ADR-003-icarus-v2-three-brain.md:73:- **Thermal:** Proper thermal management with vias and heatsinking vs. passive CM5 module
+mnt/just-monika/hardware/ADR-003-icarus-v2-three-brain.md:90:- **ADR-002:** RK3588S CM5 carrier board (abandoned)
+mnt/just-monika/hardware/kicad/icarus/README.md:302:| v1.0 | 2026-03-14 | Orange Pi CM5 carrier board (RK3588S) + ESP32-S3 WiFi co-proc |
+mnt/just-monika/hardware/kicad/icarus/icarus_module_map.md:3:## No more carrier board. No more breakout. This is the whole thing.
+mnt/just-monika/hardware/FAB-CHECKLIST.md:85:  - [ ] Remove all RK3588S, CM5, HDMI, M.2 NVMe, SODIMM references

@@ -1,0 +1,115 @@
+Reference,Description,Quantity,Package,Value,Manufacturer,MPN,Supplier,Supplier PN,Unit Price (USD),Total (USD),Notes
+=== PROCESSING (ON-BOARD) ===
+U1,ESP32-P4 Module (ESP32-P4-MINI-N16R16),1,Module,,Espressif,ESP32-P4-MINI-N16R16,LCSC/Mouser,,7.00,7.00,400MHz RISC-V dual-core / 32MB PSRAM / MIPI-DSI+CSI / USB 2.0 HS
+U2,ESP32-C6-MINI-1 Wireless Module (SPI slave),1,Module,,Espressif,ESP32-C6-MINI-1-N4,LCSC,C5361838,3.00,3.00,WiFi 6 + BLE 5 / SPI3 slave to P4 / IRQ GPIO
+U4,Lattice ECP5-25F FPGA,1,BGA-256,,Lattice,LFE5U-25F-6BG256C,LCSC/Mouser,,10.00,10.00,25k LUTs / open-source toolchain (Yosys+nextpnr)
+,,,,,,,,,
+=== AUDIO ===
+U5,INMP441 I2S MEMS Microphone (Left ch),1,LGA,,TDK,INMP441ACEZ-R7,LCSC,C185892,1.50,1.50,I2S digital mic / stereo beamforming
+U6,INMP441 I2S MEMS Microphone (Right ch),1,LGA,,TDK,INMP441ACEZ-R7,LCSC,C185892,1.50,1.50,I2S digital mic / stereo beamforming
+U7,MAX98357A I2S Class D Amplifier,1,QFN-16,,Analog Devices,MAX98357AETX+,LCSC,C48645,1.50,1.50,3W class D output
+SPK1,Speaker 4ohm 3W 40mm,1,Mechanical,,,TBD,Amazon,,2.00,2.00,Compact speaker unit
+CN_SPK,JST-PH 2-pin Connector,1,JST-PH,,JST,PH-2-SMD,LCSC,C158651,0.15,0.15,Speaker connector
+FB_AUD1,Ferrite Bead 600ohm,2,0603,,Murata,BLM18PG601SN1D,LCSC,C56844,0.08,0.16,Audio power isolation
+,,,,,,,,,
+=== DISPLAY ===
+DSP1,ST7789 1.69in 240x280 TFT LCD,1,FPC,,Generic,ST7789-TFT,AliExpress,,5.00,5.00,Main display / MIPI-DSI or SPI / Monika's face
+DSP2,SSD1306 0.96in 128x64 OLED I2C,1,Module,,Generic,SSD1306,Amazon,,2.00,2.00,Status display / I2C
+,,,,,,,,,
+=== VISUAL FEEDBACK ===
+LED_RING,WS2812B LED Ring 16-LED Addressable,1,Ring,,Generic,WS2812B-Ring-16,AliExpress,,3.00,3.00,RGB mood ring / RMT driven
+LED_STATUS,RGB LED Common Cathode,1,0805,,Kingbright,KPHHS-25F18-T,LCSC,,0.10,0.10,Status indicator
+,,,,,,,,,
+=== CAMERA ===
+CAM1,OV2640 2MP Camera Module,1,FPC,,Omnivision,OV2640-FPC,AliExpress,,4.00,4.00,MIPI-CSI / face detection + recognition
+CN_CSI,15-pin 1mm FPC Connector,1,SMD,,Generic,,LCSC,,0.30,0.30,MIPI-CSI camera connector
+,,,,,,,,,
+=== SENSORS (all I2C) ===
+U8,BME280 Temp/Humid/Pressure,1,LGA-8,,Bosch,BME280,LCSC,C92489,2.00,2.00,I2C addr 0x76
+U9,BH1750 Light Sensor,1,WSOF-6,,ROHM,BH1750FVI-TR,LCSC,C78960,1.00,1.00,I2C addr 0x23
+U10,MPU6050 IMU Accel+Gyro,1,QFN-24,,TDK,MPU-6050,LCSC,C24112,1.50,1.50,I2C addr 0x68
+U11,INA219 Power Monitor,1,SOT-23,,TI,INA219AIDR,LCSC,C1335,1.00,1.00,I2C addr 0x44 / battery monitor
+,,,,,,,,,
+=== INPUT ===
+TOUCH1,TTP223 Capacitive Touch Sensor,1,SOT-23-6,,Tone Touch,TTP223-BA6,LCSC,C251359,0.30,0.30,Single-key capacitive button
+SW1,Tactile Button 6mm SMD,2,6x6mm,,Panasonic,EVQP4L02W,LCSC,C92916,0.10,0.20,General purpose buttons
+ENC1,EC11 Rotary Encoder,1,Through-hole,,ALPS,EC11E18244A5,LCSC,,0.50,0.50,Volume / menu navigation
+,,,,,,,,,
+=== POWER SYSTEM ===
+U12,HUSB238 USB-C PD Controller,1,QFN,,Hynetek,HUSB238,LCSC,,1.00,1.00,Negotiate 5V/9V/12V
+CN_USB,USB-C 16-pin Connector,1,SMD,,Generic,,LCSC,C182582,0.50,0.50,Power + OTG + programming
+U13,TPS563200 Buck Converter,1,SOT-23-6,,TI,TPS563200DDCR,LCSC,C116423,1.00,1.00,12V/9V to 5V @ 3A
+U14,AMS1117-3.3 LDO (digital),1,SOT-223,,AMS,AMS1117-3.3,LCSC,C6186,0.20,0.20,5V to 3.3V @ 1A / digital rail
+U14B,AMS1117-3.3 LDO (audio clean),1,SOT-223,,AMS,AMS1117-3.3,LCSC,C6186,0.20,0.20,Dedicated clean 3.3V for INMP441 mics
+U15,AMS1117-1.8 LDO,1,SOT-223,,AMS,AMS1117-1.8,LCSC,C6187,0.20,0.20,3.3V to 1.8V @ 1A / FPGA I/O
+U16,AP2112K-1.2 LDO,1,SOT-23-5,,Diodes Inc,AP2112K-1.2TRG1,LCSC,C51118,0.30,0.30,1.1V FPGA core supply
+U17,TP4056 LiPo Charger,1,SOP-8,,Generic,TP4056,LCSC,C725,0.20,0.20,1A charge current
+U18,DW01A Battery Protection,1,SOT-23,,Generic,DW01A,LCSC,C82718,0.10,0.10,Over-charge/discharge protection
+U19,FS8205A Dual MOSFET,1,TSSOP-8,,Fortune Semi,FS8205A,LCSC,C16052,0.20,0.20,Battery protection switch
+U20,MT3608 Boost Converter,1,SOT-23-6,,Generic,MT3608,LCSC,C84817,0.30,0.30,3.7V to 5V @ 2A / battery path
+CN_BAT,JST-PH 2-pin Battery Connector,1,Through-hole,,JST,PH-2-PTH,LCSC,,0.10,0.10,18650 or pouch cell
+,,,,,,,,,
+=== STORAGE ===
+U21,eMMC 8GB,1,BGA,,Toshiba,THGBMJG6C1LBAB7,LCSC,,5.00,5.00,eMMC 5.1 / fast boot + model cache
+CN_SD,MicroSD Slot,1,SMD,,Molex,104031-0811,LCSC,C266614,0.50,0.50,SPI/SDIO / expandable storage
+,,,,,,,,,
+=== CONNECTIVITY & EXPANSION ===
+CN_EXP,2x20 Pin Header 2.54mm,1,Through-hole,,Generic,,LCSC,,0.50,0.50,Block A: Low-speed expansion (I2C/SPI/UART/GPIO/PWM/ADC + power)
+CN_PMOD1,2x6 Pin Header 2.54mm (PMOD),1,Through-hole,,Generic,,LCSC,,0.20,0.20,Block C: PMOD A — muxed FPGA/P4 via SN74CBTLV3257
+CN_PMOD2,2x6 Pin Header 2.54mm (PMOD),1,Through-hole,,Generic,,LCSC,,0.20,0.20,Block C: PMOD B — muxed FPGA/P4 via SN74CBTLV3257
+CN_DSI,39-pin 0.3mm FPC Connector,1,SMD,,Generic,,LCSC,,0.30,0.30,MIPI-DSI display connector
+CN_USBA,USB-A Receptacle (USB Host Port),1,SMD/TH,,Generic,,LCSC,,0.30,0.30,Block B: USB 2.0 HS host port — for Coral dongle or any USB device
+CN_UART,1x4 Pin Header 2.54mm,1,Through-hole,,Generic,,LCSC,,0.10,0.10,GND/TX/RX/3V3 debug
+,,,,,,,,,
+=== FPGA SUPPORT ===
+U22,W25Q32 SPI Flash (FPGA config),1,SOIC-8,,Winbond,W25Q32JVSSIQ,LCSC,C571134,0.50,0.50,FPGA bitstream storage
+Y1,25MHz Crystal Oscillator,1,SMD,,TXC,,LCSC,,0.50,0.50,FPGA reference clock
+Y2,12MHz Crystal Oscillator,1,SMD,,TXC,,LCSC,,0.50,0.50,Backup / USB reference
+MUX_PMOD1,SN74CBTLV3257 4-bit FET Mux (PMOD A low),2,TSSOP-16,,TI,SN74CBTLV3257PWR,LCSC,,0.30,0.60,PMOD A mux: 2x 4-bit = 8 data pins switched between FPGA and P4
+MUX_PMOD2,SN74CBTLV3257 4-bit FET Mux (PMOD B low),2,TSSOP-16,,TI,SN74CBTLV3257PWR,LCSC,,0.30,0.60,PMOD B mux: 2x 4-bit = 8 data pins switched between FPGA and P4
+,,,,,,,,,
+=== PASSIVES ===
+C_100NF,Decoupling Capacitor 100nF,40,0402/0603,,Samsung,CL10B104KB8NNNC,LCSC,C1525,0.01,0.40,Bypass caps throughout
+C_10UF,Bulk Capacitor 10uF,10,0805,,TDK,,LCSC,,0.05,0.50,Power rail bulk storage
+R_MISC,Resistors (various values),30,0603,,Yageo,,LCSC,,0.01,0.30,Pull-ups / current limit / dividers
+FB_MISC,Ferrite Beads 600ohm,6,0603,,Murata,BLM18PG601SN1D,LCSC,C56844,0.05,0.30,Power rail isolation
+TVS_MISC,ESD Protection TVS Diodes,4,SOT-23,,Littelfuse,,LCSC,,0.25,1.00,USB + MIPI protection
+R_EN1,10K Pull-up Resistor (P4 EN),1,0603,,Yageo,,LCSC,,0.01,0.01,ESP32-P4 enable
+R_EN2,10K Pull-up Resistor (C6 EN),1,0603,,Yageo,,LCSC,,0.01,0.01,ESP32-C6 enable
+C_BOOT1,100nF Boot Cap (P4 IO0),1,0603,,Samsung,,LCSC,,0.01,0.01,ESP32-P4 boot mode
+C_BOOT2,100nF Boot Cap (C6 IO9),1,0603,,Samsung,,LCSC,,0.01,0.01,ESP32-C6 boot mode
+,,,,,,,,,
+=== MECHANICAL ===
+STANDOFF,M2.5 Brass Standoff,4,Spacer,,Generic,,AliExpress,,0.15,0.60,PCB mounting
+SCREW,M2.5x8 Machine Screw,4,Fastener,,Generic,,AliExpress,,0.02,0.08,Standoff attachment
+FOOT,Silicone Rubber Feet 8mm,4,Adhesive,,3M,SJ-5302,Amazon,,0.25,1.00,Vibration isolation
+HEATSINK,10x10mm Aluminum Heatsink (optional),1,Adhesive,,Generic,,AliExpress,,0.30,0.30,ECP5 FPGA thermal management (if needed)
+,,,,,,,,,
+=== PCB FABRICATION ===
+PCB,Custom 6-Layer PCB 100x80mm ENIG,5,PCB,,JLCPCB,JLCPCB Order,JLCPCB,,4.00,20.00,6-layer / impedance-controlled / ENIG finish
+ASSEMBLY,JLCPCB SMT Assembly,1,Service,,JLCPCB,,JLCPCB,,40.00,40.00,BGA + fine-pitch assembly
+,,,,,,,,,
+=== ENCLOSURE ===
+CASE,3D Printed Enclosure (PLA/PETG),1,Printed,,Generic,,3D Print,,10.00,10.00,Two-piece snap-fit / ventilated
+,,,,,,,,,
+=== BATTERY ===
+BAT1,18650 Li-Ion Cell 3000mAh,1,Cylindrical,,Samsung/LG,INR18650-30Q,Amazon,,5.00,5.00,3.7V nominal / 2-3hr runtime
+,,,,,,,,,
+=== EXTERNAL ACCESSORIES (not on-board — user-plugged into USB-A port) ===
+EXT1,Google Coral USB Accelerator (dongle),1,USB-A dongle,,Google,G950-01456-01,Google Store/Amazon,,25.00,25.00,4 TOPS / USB 2.0 HS / TFLite / EXTERNAL — not in schematic / hot-swappable
+,,,,,,,,,
+,,,,,,,,,
+SUBTOTAL ON-BOARD COMPONENTS,,,,,,,,,~65.00,
+SUBTOTAL PCB+ASSEMBLY,,,,,,,,,~60.00,
+SUBTOTAL ENCLOSURE+BATTERY+MECHANICAL,,,,,,,,,~17.50,
+SUBTOTAL EXTERNAL ACCESSORIES,,,,,,,,,~25.00,
+,,,,,,,,,
+GRAND TOTAL,,,,,,,,,$167.50,
+STASIS BUDGET,,,,,,,,,$300.00,
+REMAINING MARGIN,,,,,,,,,$132.50,
+,,,,,,,,,
+,Notes: ICARUS v2.0 — Full Custom AI Companion Board,,,,,
+,Architecture: ESP32-P4 + Coral USB Accelerator (external dongle) + Lattice ECP5-25F FPGA,,,,,
+,Target Budget: $300 (Hack Club Stasis Tier 5),,,,,
+,Grand Total: ~$167.50 — Leaves 44% budget margin for revisions and contingency,,,,,
+,All component prices estimated from LCSC / Mouser / Amazon / AliExpress as of March 2026,,,,,

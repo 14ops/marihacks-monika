@@ -1,0 +1,236 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "c35ecbee-456c-47e4-ad89-84a82c40036c")
+	(paper "A3")
+	(title_block
+		(title "Lattice ECP5-25F FPGA")
+		(date "2026/03/26")
+		(rev "2.0")
+		(comment 1 "Icarus v2.0 - ADR-003 Three-Brain Architecture")
+		(comment 2 "shihabelal14@gmail.com")
+		(comment 3 "just-monika")
+	)
+	(lib_symbols)
+
+	(text "Lattice ECP5-25F FPGA (BGA-256, Open Toolchain)"
+		(exclude_from_sim no)
+		(at 30 20 0)
+		(effects
+			(font (size 3.81 3.81))
+			(justify left bottom)
+		)
+		(uuid "14435314-8ed5-4eb8-ac80-660e8fe8ceaa")
+	)
+	(text "U26 - Audio DSP pipeline, custom accelerators"
+		(exclude_from_sim no)
+		(at 30 28 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "f67854e9-4b47-4f3a-a319-10f23894101c")
+	)
+	(text "--- SPI Configuration Interface ---"
+		(exclude_from_sim no)
+		(at 30 42 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "2c88f1b5-9912-48af-8a4d-86fe86292187")
+	)
+	(global_label "SPI2_MOSI"
+		(shape input)
+		(at 35 52 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "4141f9c5-2ec7-41d4-8870-a2e9639ccb72")
+		(property "Intersheetref" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+	)
+	(global_label "SPI2_MISO"
+		(shape output)
+		(at 35 58 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "43b4e312-8a9d-4fff-a2eb-a242f49cbaa2")
+		(property "Intersheetref" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+	)
+	(global_label "SPI2_CLK"
+		(shape input)
+		(at 35 64 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "568204a5-8b55-4ed8-a7fb-61fe004c289e")
+		(property "Intersheetref" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+	)
+	(global_label "SPI2_CS_FPGA"
+		(shape input)
+		(at 35 70 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "62981b16-9f61-4aed-9474-0a2f48b2fd67")
+		(property "Intersheetref" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+	)
+	(text "--- I2S Audio Passthrough ---"
+		(exclude_from_sim no)
+		(at 30 84 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "85a5181a-6aeb-4a38-9d93-04b79541ab82")
+	)
+	(global_label "I2S0_BCLK"
+		(shape input)
+		(at 35 94 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "2ea464ff-6cc3-4783-aa7a-4bda3c528a7c")
+		(property "Intersheetref" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+	)
+	(global_label "I2S0_LRCK"
+		(shape input)
+		(at 35 100 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "7efcb756-d84a-43aa-9556-244e70559373")
+		(property "Intersheetref" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+	)
+	(global_label "I2S0_SDI"
+		(shape output)
+		(at 35 106 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "aab4743a-9807-42b4-b73d-fa38da49b1b7")
+		(property "Intersheetref" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+	)
+	(global_label "I2S0_SDO"
+		(shape input)
+		(at 35 112 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "eda5536d-5471-4145-bb15-aac30f7811bd")
+		(property "Intersheetref" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+	)
+	(text "--- Power Rails ---"
+		(exclude_from_sim no)
+		(at 30 126 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "be164543-2469-4859-9f90-63779f391fca")
+	)
+	(global_label "+3V3"
+		(shape input)
+		(at 35 136 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "8828f94d-1b59-45f4-8e90-79b5de323f5d")
+		(property "Intersheetref" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+	)
+	(global_label "+1V8_FPGA"
+		(shape input)
+		(at 35 142 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "fec86c72-9330-4338-9e55-afd203d7f2ed")
+		(property "Intersheetref" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+	)
+	(global_label "+1V1_FPGA_CORE"
+		(shape input)
+		(at 35 148 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "009c1e63-bc53-4f97-ba02-a59d42c24104")
+		(property "Intersheetref" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+	)
+	(global_label "GND"
+		(shape input)
+		(at 35 154 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "861e54c5-6581-417d-94ff-83a8c758f0e8")
+		(property "Intersheetref" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+	)
+	(text "Power sequencing: 1.1V core ramps AFTER 3.3V I/O"
+		(exclude_from_sim no)
+		(at 30 168 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "3f753ca4-14af-41fb-92e8-4612064dc95e")
+	)
+	(text "Decoupling: C232-C235 (100nF), C251-C254 (1uF) on each VCC pin"
+		(exclude_from_sim no)
+		(at 30 176 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "6fae1d31-48a0-4578-8f17-26147caa94bd")
+	)
+)

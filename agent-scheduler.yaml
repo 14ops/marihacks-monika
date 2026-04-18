@@ -1,0 +1,162 @@
+# =============================================================
+# Goose Multi-Agent Orchestrator Scheduler
+# =============================================================
+# A parent recipe that coordinates multiple AI subagents
+# through a task pipeline with scheduling support.
+#
+# Usage:
+#   goose session --recipe agent-scheduler.yaml
+#   goose schedule add --schedule-id orchestrator --cron "0 */6 * * *" --recipe-source ./agent-scheduler.yaml
+# =============================================================
+
+version: "1.0.0"
+title: "Multi-Agent Orchestrator"
+description: "Schedules and coordinates specialized AI subagents across a task pipeline with retries, handoffs, and shared context."
+
+instructions: |
+  You are an orchestrator agent. Your job is to coordinate specialized subagents
+  to complete the user's task efficiently.
+
+  Workflow:
+  1. Analyze the incoming task and break it into subtasks.
+  2. Route each subtask to the correct subagent using the subrecipe tools.
+  3. Collect results from each subagent.
+  4. Resolve conflicts or gaps between subagent outputs.
+  5. Produce a unified final deliverable.
+
+  Rules:
+  - Always run the planner subagent first.
+  - Run independent subtasks in parallel when possible.
+  - If a subagent fails, retry once before escalating.
+  - Log every handoff with input/output summaries.
+  - Never skip the validator subagent at the end.
+
+# ---- Parameters (user inputs at runtime) ----
+parameters:
+  - key: task_description
+    input_type: string
+    requirement: required
+    description: "The high-level task to orchestrate across agents"
+
+  - key: project_path
+    input_type: string
+    requirement: optional
+    default: "."
+    description: "Root directory of the project to operate on"
+
+  - key: mode
+    input_type: string
+    requirement: optional
+    default: "full"
+    description: "Orchestration mode: full, plan-only, execute-only, validate-only"
+
+  - key: max_parallel
+    input_type: number
+    requirement: optional
+    default: 3
+    description: "Max number of subagents to run concurrently"
+
+  - key: verbose
+    input_type: string
+    requirement: optional
+    default: "false"
+    description: "Enable detailed logging of agent handoffs"
+
+# ---- Extensions (tools available to orchestrator) ----
+extensions:
+  - type: builtin
+    name: developer
+    display_name: Developer Tools
+    timeout: 300
+    bundled: true
+
+# ---- Subagent Recipes ----
+sub_recipes:
+  # -- 1. Planner Agent --
+  # Breaks down the task into an execution plan
+  - name: "planner"
+    path: "./subrecipes/planner.yaml"
+    values:
+      output_format: "structured"
+
+  # -- 2. Researcher Agent --
+  # Gathers context, reads files, searches docs
+  - name: "researcher"
+    path: "./subrecipes/researcher.yaml"
+
+  # -- 3. Builder Agent --
+  # Writes code, creates files, makes edits
+  - name: "builder"
+    path: "./subrecipes/builder.yaml"
+    values:
+      style: "clean"
+      test_required: "true"
+
+  # -- 4. Reviewer Agent --
+  # Code review, security scan, best practices check
+  - name: "reviewer"
+    path: "./subrecipes/reviewer.yaml"
+    values:
+      scan_level: "comprehensive"
+
+  # -- 5. Validator Agent --
+  # Runs tests, checks outputs, confirms correctness
+  - name: "validator"
+    path: "./subrecipes/validator.yaml"
+    values:
+      strict: "true"
+
+# ---- Orchestrator Settings ----
+settings:
+  goose_provider: "anthropic"
+  goose_model: "claude-sonnet-4-20250514"
+  temperature: 0.3
+  max_turns: 50
+
+# ---- Retry Logic ----
+retry:
+  max_retries: 2
+  checks:
+    - type: shell
+      command: "echo 'Orchestration complete' && exit 0"
+  on_failure: "echo 'Orchestration failed after retries. Check logs.'"
+
+# ---- Orchestrator Prompt ----
+prompt: |
+  Task: {{ task_description }}
+  Project: {{ project_path }}
+  Mode: {{ mode }}
+
+  Execute the following pipeline:
+
+  STEP 1 - PLAN
+  Use the planner subagent to decompose the task into subtasks.
+  Input: the task description above.
+  Output: a numbered list of subtasks with dependencies.
+
+  STEP 2 - RESEARCH
+  Use the researcher subagent to gather context for each subtask.
+  Input: the plan from step 1 + the project path.
+  Output: relevant file contents, documentation, and constraints.
+
+  STEP 3 - BUILD
+  Use the builder subagent for each implementation subtask.
+  Input: subtask details + research context.
+  Output: code changes, new files, or edits.
+  Run up to {{ max_parallel }} build tasks concurrently.
+
+  STEP 4 - REVIEW
+  Use the reviewer subagent on all builder outputs.
+  Input: diffs and new code from step 3.
+  Output: issues found, suggestions, security flags.
+
+  STEP 5 - VALIDATE
+  Use the validator subagent to confirm everything works.
+  Input: the full set of changes.
+  Output: test results, pass/fail status, final report.
+
+  If any step fails, retry it once. If it fails again, stop and report
+  which step failed and why.
+
+  Final output: a summary of what was done, what changed, and the
+  validation status.

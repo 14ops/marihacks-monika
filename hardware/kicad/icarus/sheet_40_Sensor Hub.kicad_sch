@@ -1,0 +1,222 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "49395836-c04c-4066-b31e-a27dfcbf2b3b")
+	(paper "A3")
+	(title_block
+		(title "Sensor Hub I2C")
+		(date "2026/03/26")
+		(rev "2.0")
+		(comment 1 "Icarus v2.0 - ADR-003 Three-Brain Architecture")
+		(comment 2 "shihabelal14@gmail.com")
+		(comment 3 "just-monika")
+	)
+	(lib_symbols)
+
+	(text "Sensor Hub - I2C0 Bus (400kHz)"
+		(exclude_from_sim no)
+		(at 30 20 0)
+		(effects
+			(font (size 3.81 3.81))
+			(justify left bottom)
+		)
+		(uuid "8809e8f5-9bb3-4b19-9393-f648e3e1d6a2")
+	)
+	(text "All sensors on shared I2C0 bus from ESP32-P4"
+		(exclude_from_sim no)
+		(at 30 28 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "21611bd5-2c24-4901-8b04-b7f9d915dd6d")
+	)
+	(text "--- I2C Bus ---"
+		(exclude_from_sim no)
+		(at 30 42 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "1c870442-219b-4d6e-bcab-d2492ccea3bb")
+	)
+	(global_label "I2C0_SDA"
+		(shape bidirectional)
+		(at 35 52 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "b0513a5e-b756-4e93-95f4-4bafa704333e")
+		(property "Intersheetref" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+	)
+	(global_label "I2C0_SCL"
+		(shape bidirectional)
+		(at 35 58 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "7cdb28ed-ac1f-42fe-bcb5-86d8cd5dc578")
+		(property "Intersheetref" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+	)
+	(text "Pull-ups: R108, R109 (10k) on SDA/SCL"
+		(exclude_from_sim no)
+		(at 30 70 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "3e545225-a331-4cc3-8f5e-45f9da84f3bb")
+	)
+	(text "--- BME280 Environmental Sensor (0x76) ---"
+		(exclude_from_sim no)
+		(at 30 85 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "e1546ebb-b9a9-46e0-9585-4c56a629a6a6")
+	)
+	(text "U27 - Pressure, humidity, temperature"
+		(exclude_from_sim no)
+		(at 35 93 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "d83af354-5062-4d6a-af06-3fca150eb6f5")
+	)
+	(text "Decoupling: C236 (100nF)"
+		(exclude_from_sim no)
+		(at 35 99 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "d2455272-8fd6-4fb0-b069-86411247d411")
+	)
+	(text "--- BH1750 Ambient Light Sensor (0x23) ---"
+		(exclude_from_sim no)
+		(at 30 115 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "e5567c62-e447-40f3-a212-5fe08f6a6e24")
+	)
+	(text "U28 - Lux measurement for adaptive display"
+		(exclude_from_sim no)
+		(at 35 123 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "133f1f10-12f4-4154-a1cd-b512f5a5cefc")
+	)
+	(text "Decoupling: C237 (100nF)"
+		(exclude_from_sim no)
+		(at 35 129 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "a35e7585-28a2-4c6f-ade2-c02b98b39560")
+	)
+	(text "--- MPU-6050 6-Axis IMU (0x68) ---"
+		(exclude_from_sim no)
+		(at 30 145 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "a1ddba38-2910-4b42-bc99-39e6ca183c68")
+	)
+	(text "U29 - Accelerometer + Gyroscope"
+		(exclude_from_sim no)
+		(at 35 153 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "b72e6f11-d3ef-4ac6-ae23-84ede9b3ee26")
+	)
+	(text "Decoupling: C238 (100nF)"
+		(exclude_from_sim no)
+		(at 35 159 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "5f5f71d4-abb0-490a-b538-c223a7f04001")
+	)
+	(text "--- INA219 Current Monitor (0x44) ---"
+		(exclude_from_sim no)
+		(at 30 175 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "6d57feef-3726-4189-a78b-2a238a3a422a")
+	)
+	(text "U30 - Battery rail V/I monitoring, 0.1R shunt"
+		(exclude_from_sim no)
+		(at 35 183 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "de129c60-0a53-403f-8529-d8e18cb5440a")
+	)
+	(text "Decoupling: C239 (100nF)"
+		(exclude_from_sim no)
+		(at 35 189 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "02e41c60-d49d-4c86-ae1e-c3f87eeaab42")
+	)
+	(text "--- Power ---"
+		(exclude_from_sim no)
+		(at 30 205 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "5b6be28f-aff5-4bee-946d-20d33329885c")
+	)
+	(global_label "+3V3"
+		(shape input)
+		(at 35 215 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "12f5b8e5-b032-4d70-a252-edc2b1a2d59b")
+		(property "Intersheetref" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+	)
+	(global_label "GND"
+		(shape input)
+		(at 35 221 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "b40e929b-6481-45a7-af88-5fc80e8cb268")
+		(property "Intersheetref" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+	)
+)

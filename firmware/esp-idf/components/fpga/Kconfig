@@ -1,0 +1,14 @@
+menu "Just Monika FPGA"
+
+    config MONIKA_FPGA_MOCK
+        bool "Enable FPGA mock mode (no hardware required)"
+        default y
+        help
+            When enabled, all fpga_* functions return ESP_OK immediately
+            without touching the SPI bus or any GPIO pins.
+            Enable during development when the Lattice ECP5-25F board is
+            not physically connected.
+            Disable when real hardware is available and a bitstream has
+            been compiled for the FPGA.
+
+endmenu

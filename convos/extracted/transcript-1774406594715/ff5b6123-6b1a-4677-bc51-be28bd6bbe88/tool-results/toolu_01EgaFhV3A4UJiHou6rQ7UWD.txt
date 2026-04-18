@@ -1,0 +1,254 @@
+9:## User
+15:## Assistant (Plan · big-pickle · 651.3s)
+19:## User
+21:https://github.com/iloom-ai/iloom-cli/releases/tag/v0.11.1 Alright so this doesn't work because it's with Claude code but I want a free independent AI so I need to figure out a way to link this with Olama with Claude code's interface. Also I want it to have the possibility to see the swarm actuall work. I wanna see them do stuff
+23:https://github.com/voicetreelab/voicetree/
+28:[Omitted long matching line]
+32:## Assistant (Plan · minimax-m2.5-free · 8.8s)
+38:2. VoiceTree (from voicetree) - for voice interaction
+40:4. A constellation visualization (stars theme) instead of the tree
+44:- Have visual feedback to see what's happening (swarm visualization)
+52:2. Research the voicetree project
+515:[How It Works](#how-it-works-the-multi-agent-workflow) • [Installation](#quick-start) • [Configuration](#configuration) • [Advanced Features](#advanced-features) • [Swarm Mode](#swarm-mode-epic-orchestration) • [Telemetry](#telemetry) • [Limitations](#system-requirements--limitations) • [Contributing](#contributing-to-iloom)
+527:When a task outgrows one agent, `il plan` decomposes it into child issues with dependencies, and swarm mode launches parallel agents to execute them, each in its own worktree, running the full iloom workflow. You can one-shot entire features, entire products, and stay aligned. The VS Code extension gives you a Kanban board and dependency graph so you can see what's running, what's blocked, and what's done. The only real limit is your imagination. And maybe your Claude subscription.
+579:-   **Swarm Orchestrator:** For epics with child issues, iloom enters [swarm mode](#swarm-mode-epic-orchestration)—launching parallel agent teams that implement each child issue autonomously in its own worktree, respecting dependency order.
+652:Create loom, run analysis agents, and launch IDE. Auto-detects epics with child issues for [swarm mode](#swarm-mode-epic-orchestration).
+674:Show active looms for current project. `--finished` for archived, `--all` for active + archived, `--global` for looms across all projects. JSON output includes `swarmIssues` and `dependencyMap` for epic looms.
+682:Launch Claude inside the current loom with context auto-detected. In epic looms, enters [swarm mode](#swarm-mode-epic-orchestration) with parallel agent orchestration.
+1540:### Swarm Mode (Epic Orchestration)
+1542:[](#swarm-mode-epic-orchestration)
+1544:Swarm mode enables automatic, parallel execution of an entire epic by coordinating a team of AI agents. Each child issue gets its own worktree and agent, all working simultaneously while respecting dependency order.
+1559:When you run `il spin` inside the epic loom, swarm mode activates:
+1562:2.  **Swarm agents and skill files** are rendered into the epic loom's `.claude/` directory
+1578:# 3. Launch swarm mode
+1583:Each child issue tracks its lifecycle state: `pending` -> `in_progress` -> `done` / `failed`. Use `il list --json` to see `swarmIssues` with per-child states and the `dependencyMap` for epic looms.
+1585:For detailed reference on swarm mode behavior, see the [Complete Command Reference](/iloom-ai/iloom-cli/blob/main/docs/iloom-commands.md#swarm-mode-epic-orchestration).
+1719:  "url": "https://github.com/voicetreelab/voicetree"
+1725:                        GitHub - voicetreelab/voicetree: The spatial IDE for recursive multi-agent orchestration. It's like an Obsidian graph-view that you work directly inside of. · GitHub                                             
+1735:[Sign in](/login?return_to=https%3A%2F%2Fgithub.com%2Fvoicetreelab%2Fvoicetree)
+1960:[Sign in](/login?return_to=https%3A%2F%2Fgithub.com%2Fvoicetreelab%2Fvoicetree)
+1962:[Sign up](/signup?ref_cta=Sign+up&ref_loc=header+logged+out&ref_page=%2F%3Cuser-name%3E%2F%3Crepo-name%3E&source=header-repo&source_repo=voicetreelab%2Fvoicetree)
+1970:[voicetreelab](/voicetreelab) / **[voicetree](/voicetreelab/voicetree)** Public
+1972:-   [Notifications](/login?return_to=%2Fvoicetreelab%2Fvoicetree) You must be signed in to change notification settings
+1973:-   [Fork 51](/login?return_to=%2Fvoicetreelab%2Fvoicetree)
+1974:-   [Star 710](/login?return_to=%2Fvoicetreelab%2Fvoicetree)
+1977:-   [Code](/voicetreelab/voicetree)
+1978:-   [Issues 43](/voicetreelab/voicetree/issues)
+1979:-   [Pull requests 5](/voicetreelab/voicetree/pulls)
+1980:-   [Actions](/voicetreelab/voicetree/actions)
+1981:-   [Projects](/voicetreelab/voicetree/projects)
+1982:-   [Security 0](/voicetreelab/voicetree/security)
+1983:-   [Insights](/voicetreelab/voicetree/pulse)
+1987:-   [Code](/voicetreelab/voicetree)
+1988:-   [Issues](/voicetreelab/voicetree/issues)
+1989:-   [Pull requests](/voicetreelab/voicetree/pulls)
+1990:-   [Actions](/voicetreelab/voicetree/actions)
+1991:-   [Projects](/voicetreelab/voicetree/projects)
+1992:-   [Security](/voicetreelab/voicetree/security)
+1993:-   [Insights](/voicetreelab/voicetree/pulse)
+1995: [](/voicetreelab/voicetree)
+1997:# voicetreelab/voicetree
+2001:[Branches](/voicetreelab/voicetree/branches)[Tags](/voicetreelab/voicetree/tags)
+2003:[](/voicetreelab/voicetree/branches)[](/voicetreelab/voicetree/tags)
+2025:[1,737 Commits](/voicetreelab/voicetree/commits/main/)
+2027:[](/voicetreelab/voicetree/commits/main/)1,737 Commits
+2029:[.claude](/voicetreelab/voicetree/tree/main/.claude ".claude")
+2031:[.claude](/voicetreelab/voicetree/tree/main/.claude ".claude")
+2033:[.codex](/voicetreelab/voicetree/tree/main/.codex ".codex")
+2035:[.codex](/voicetreelab/voicetree/tree/main/.codex ".codex")
+2037:[.githooks](/voicetreelab/voicetree/tree/main/.githooks ".githooks")
+2039:[.githooks](/voicetreelab/voicetree/tree/main/.githooks ".githooks")
+2041:[backend](/voicetreelab/voicetree/tree/main/backend "backend")
+2043:[backend](/voicetreelab/voicetree/tree/main/backend "backend")
+2045:[cloud\_functions/agentic\_workflows](/voicetreelab/voicetree/tree/main/cloud_functions/agentic_workflows "This path skips through empty directories")
+2047:[cloud\_functions/agentic\_workflows](/voicetreelab/voicetree/tree/main/cloud_functions/agentic_workflows "This path skips through empty directories")
+2049:[cross\_tests](/voicetreelab/voicetree/tree/main/cross_tests "cross_tests")
+2051:[cross\_tests](/voicetreelab/voicetree/tree/main/cross_tests "cross_tests")
+2053:[gsm\_system](/voicetreelab/voicetree/tree/main/gsm_system "gsm_system")
+2055:[gsm\_system](/voicetreelab/voicetree/tree/main/gsm_system "gsm_system")
+2057:[meta](/voicetreelab/voicetree/tree/main/meta "meta")
+2059:[meta](/voicetreelab/voicetree/tree/main/meta "meta")
+2061:[scripts](/voicetreelab/voicetree/tree/main/scripts "scripts")
+2063:[scripts](/voicetreelab/voicetree/tree/main/scripts "scripts")
+2065:[tools](/voicetreelab/voicetree/tree/main/tools "tools")
+2067:[tools](/voicetreelab/voicetree/tree/main/tools "tools")
+2069:[webapp](/voicetreelab/voicetree/tree/main/webapp "webapp")
+2071:[webapp](/voicetreelab/voicetree/tree/main/webapp "webapp")
+2077:[.coveragerc](/voicetreelab/voicetree/blob/main/.coveragerc ".coveragerc")
+2079:[.coveragerc](/voicetreelab/voicetree/blob/main/.coveragerc ".coveragerc")
+2081:[.gitignore](/voicetreelab/voicetree/blob/main/.gitignore ".gitignore")
+2083:[.gitignore](/voicetreelab/voicetree/blob/main/.gitignore ".gitignore")
+2085:[.gitmodules](/voicetreelab/voicetree/blob/main/.gitmodules ".gitmodules")
+2087:[.gitmodules](/voicetreelab/voicetree/blob/main/.gitmodules ".gitmodules")
+2089:[.obsidianignore](/voicetreelab/voicetree/blob/main/.obsidianignore ".obsidianignore")
+2091:[.obsidianignore](/voicetreelab/voicetree/blob/main/.obsidianignore ".obsidianignore")
+2093:[.pre-commit-config.yaml](/voicetreelab/voicetree/blob/main/.pre-commit-config.yaml ".pre-commit-config.yaml")
+2095:[.pre-commit-config.yaml](/voicetreelab/voicetree/blob/main/.pre-commit-config.yaml ".pre-commit-config.yaml")
+2097:[.python-version](/voicetreelab/voicetree/blob/main/.python-version ".python-version")
+2099:[.python-version](/voicetreelab/voicetree/blob/main/.python-version ".python-version")
+2101:[LICENSE](/voicetreelab/voicetree/blob/main/LICENSE "LICENSE")
+2103:[LICENSE](/voicetreelab/voicetree/blob/main/LICENSE "LICENSE")
+2105:[before-terminal.png](/voicetreelab/voicetree/blob/main/before-terminal.png "before-terminal.png")
+2107:[before-terminal.png](/voicetreelab/voicetree/blob/main/before-terminal.png "before-terminal.png")
+2109:[inject-badge-inline-titlebar.png](/voicetreelab/voicetree/blob/main/inject-badge-inline-titlebar.png "inject-badge-inline-titlebar.png")
+2111:[inject-badge-inline-titlebar.png](/voicetreelab/voicetree/blob/main/inject-badge-inline-titlebar.png "inject-badge-inline-titlebar.png")
+2113:[install.sh](/voicetreelab/voicetree/blob/main/install.sh "install.sh")
+2115:[install.sh](/voicetreelab/voicetree/blob/main/install.sh "install.sh")
+2117:[pyproject.toml](/voicetreelab/voicetree/blob/main/pyproject.toml "pyproject.toml")
+2119:[pyproject.toml](/voicetreelab/voicetree/blob/main/pyproject.toml "pyproject.toml")
+2121:[pytest.ini](/voicetreelab/voicetree/blob/main/pytest.ini "pytest.ini")
+2123:[pytest.ini](/voicetreelab/voicetree/blob/main/pytest.ini "pytest.ini")
+2125:[readme.md](/voicetreelab/voicetree/blob/main/readme.md "readme.md")
+2127:[readme.md](/voicetreelab/voicetree/blob/main/readme.md "readme.md")
+2129:[requirements-server.txt](/voicetreelab/voicetree/blob/main/requirements-server.txt "requirements-server.txt")
+2131:[requirements-server.txt](/voicetreelab/voicetree/blob/main/requirements-server.txt "requirements-server.txt")
+2133:[server.py](/voicetreelab/voicetree/blob/main/server.py "server.py")
+2135:[server.py](/voicetreelab/voicetree/blob/main/server.py "server.py")
+2137:[terminal-with-inject-badge.png](/voicetreelab/voicetree/blob/main/terminal-with-inject-badge.png "terminal-with-inject-badge.png")
+2139:[terminal-with-inject-badge.png](/voicetreelab/voicetree/blob/main/terminal-with-inject-badge.png "terminal-with-inject-badge.png")
+2141:[uv.lock](/voicetreelab/voicetree/blob/main/uv.lock "uv.lock")
+2143:[uv.lock](/voicetreelab/voicetree/blob/main/uv.lock "uv.lock")
+2152:## Voicetree
+2154:[](#voicetree)
+2158:Voicetree is an interactive graph-view where nodes are either markdown notes, or terminal based agents (Claude code, Codex, OpenCode, Gemini etc. )
+2164:[![Voicetree Demo](/voicetreelab/voicetree/raw/main/meta/core_loop_only_agents.gif)](/voicetreelab/voicetree/blob/main/meta/core_loop_only_agents.gif)
+2166:[Omitted long matching line]
+2174:Voicetree Solution
+2196:Download links [macOS (Apple Silicon)](https://github.com/voicetreelab/voicetree/releases/latest/download/voicetree-arm64.dmg) | [macOS (Intel)](https://github.com/voicetreelab/voicetree/releases/latest/download/voicetree-x64.dmg) | [Windows](https://github.com/voicetreelab/voicetree/releases/latest/download/voicetree.exe) | [Linux](https://github.com/voicetreelab/voicetree/releases/latest/download/voicetree.AppImage)
+2200:brew tap voicetreelab/voicetree && brew install voicetree
+2204:curl -fsSL https://raw.githubusercontent.com/voicetreelab/voicetree/main/install.sh | sh
+2206:Windows: [https://github.com/voicetreelab/voicetree/releases/latest/download/voicetree.exe](https://github.com/voicetreelab/voicetree/releases/latest/download/voicetree.exe)
+2230:Agents can build their own subgraphs, decomposing their tasks into small connected chunks of work. You can glance at the high-level structure and progress of these, and zoom in to the details of what matters most. For example, ask a Voicetree agent to divide their plan into nodes of data-model, architecture, pure logic, edge logic, UI components, and integration. This lets you carefully track the planing to implementation for what matters most: the high level changes & core logic.
+2232:Agents can then spawn and orchestrate their own parallel subagents to work through these dependency graphs. In Voicetree, subagents are just native terminals so you have full transparency and control over them unlike with other CLI agents.
+2234:As your project & context grows, the Voicetree approach scales. You use your brains most efficient form of memory: remembering the location of where things are. Each node can represent any concept at any level of abstraction. You can see and reason about the structure between these concepts more easily as it is represented exactly as your brain represented them. This lets you externalise your working memory, freeing up cognitive load for the real problem-solving.
+2265:BSL 1.1, converts to Apache 2.0 after 4 years. See [LICENSE](/voicetreelab/voicetree/blob/main/LICENSE).
+2271:We collect anonymous usage telemetry. You can disable this by setting `VITE_DISABLE_ANALYTICS=true` in `webapp/.env`. You can read more about this [here](https://voicetree.io/docs/Privacy+Policy).
+2288:[voicetree.io](https://voicetree.io "https://voicetree.io")
+2306:[Activity](/voicetreelab/voicetree/activity)
+2308:[Custom properties](/voicetreelab/voicetree/custom-properties)
+2312:[**710** stars](/voicetreelab/voicetree/stargazers)
+2316:[**11** watching](/voicetreelab/voicetree/watchers)
+2320:[**51** forks](/voicetreelab/voicetree/forks)
+2322:[Report repository](/contact/report-content?content_url=https%3A%2F%2Fgithub.com%2Fvoicetreelab%2Fvoicetree&report=voicetreelab+%28user%29)
+2324:## [Releases 93](/voicetreelab/voicetree/releases)
+2334:](/voicetreelab/voicetree/releases/tag/v2.9.1)
+2336:[\+ 92 releases](/voicetreelab/voicetree/releases)
+2338:## [Packages 0](/orgs/voicetreelab/packages?repo_name=voicetree)
+2344:## [Contributors 4](/voicetreelab/voicetree/graphs/contributors)
+2353:-   [TypeScript 73.8%](/voicetreelab/voicetree/search?l=typescript)
+2354:-   [Python 15.9%](/voicetreelab/voicetree/search?l=python)
+2355:-   [HTML 6.7%](/voicetreelab/voicetree/search?l=html)
+2356:-   [Shell 1.2%](/voicetreelab/voicetree/search?l=shell)
+2357:-   [JavaScript 1.2%](/voicetreelab/voicetree/search?l=javascript)
+2358:-   [CSS 1.1%](/voicetreelab/voicetree/search?l=css)
+2382:## Assistant (Plan · minimax-m2.5-free · 16.1s)
+2388:1. **iLume (iloom-cli)** - A CLI tool that orchestrates AI agents (specifically Claude Code) for development workflows. It has swarm mode for parallel agent execution, issue tracking integration, and creates isolated work environments.
+2390:2. **VoiceTree** - A spatial IDE that combines:
+2399:- Visualize the swarm/agents working in real-time (constellation theme)
+2400:- Have voice interaction (VoiceTree has this)
+3473:## Assistant (Plan · minimax-m2.5-free · 44.6s)
+3480:1. **iLume (iloom-cli)** - A CLI tool for orchestrating Claude Code agents with multi-agent workflows, issue tracking integration, and swarm mode for parallel execution. It's specifically designed to work WITH Claude Code, not replace it.
+3482:2. **VoiceTree** - A spatial IDE with:
+3497:- They want to visualize swarm activity (constellation view)
+3511:## Your Project: "Constellation" - Visual AI Swarm with Ollama
+3515:2. Keep the **VoiceTree** spatial interface concept
+3516:3. Add a **constellation visualization** (stars theme) to see agents working
+3525:│           Your "Constellation" CLI (NEW)               │
+3527:│  │  Voice In   │  │ Constellation│  │  Orchestrator │  │
+3528:│  │  (VAD/TTS)  │  │   Renderer   │  │   (Swarm)    │  │
+3549:### Option A: Build on VoiceTree (Easier)
+3550:VoiceTree already supports multiple backends. You'd:
+3551:1. Fork VoiceTree
+3553:3. Replace the tree visualization with constellation view
+3559:3. Build a new constellation UI
+3575:Step 3: Create Constellation Visualizer
+3578:- Stars aesthetic: glowing nodes, constellation lines, particle effects
+3610:3. **Should this run in browser or terminal?** (Constellation view works best in browser; terminal would use ncurses/char UI)
+3612:4. **How important is the "swarm" aspect?** (Do you need parallel agents working simultaneously, or is a single agent with visualization enough to start?)
+3620:## User
+3626:## Assistant (Plan · minimax-m2.5-free · 21.0s)
+3646:5. **Swarms** (Python library) - Lightweight multi-agent orchestration
+3660:- Visual constellation to see agents working
+3672:crewAI and LangChain both have these, but there are other strong contenders. AutoGen is worth considering since Microsoft built it specifically for multi-agent conversations, though it tends to be heavier. Swarms offers a lighter alternative, and for Ollama specifically, I should check which frameworks have the most mature local model support and function calling APIs.
+3689:| **Swarms** | Lightweight, simple | Less mature |
+3695:- A visual constellation showing agents working
+3713:## User
+3718:4. How important is the "swarm" aspect? (Do you need parallel agents working simultaneously to make it smarter )
+3723:## Assistant (Plan · minimax-m2.5-free)
+3735:4. **Swarm important** - Yes, they want parallel agents for smarter results
+3751:3. **VoiceTree** - But this is complex to set up
+3754:Actually, wait - the user wants to see the swarm WORK. That's the key. They want visualization of agents thinking/working.
+3761:3. For "swarm" visualization - this is the hard part
+3766:- Need something that shows agents working in parallel with constellation view
+3771:I need to clarify what "swarm" means operationally: should agents work simultaneously on a single problem, maintain separate conversation threads, or handle the orchestration themselves? This distinction matters for selecting the right architecture.
+3775:## User
+3781:## Assistant (Plan · minimax-m2.5-free · 20.5s)
+3790:4. Swarm aspect is important for making it "smarter"
+3835:- "Swarm" with multiple agents = multiple model instances = probably won't work well
+3842:For a home server that runs Ollama + swarm + voice:
+3864:## User
+3870:## Assistant (Plan · minimax-m2.5-free · 16.0s)
+3903:Let me also think about what "swarm" means in this context - with limited hardware, maybe it's not about running multiple models simultaneously, but about one agent that can call multiple tools and show its thinking visually.
+3932:Given your constraints (beginner level, Orange Pi AIPro, voice in/out, swarm visualization):
+3938:3. **Something else** - Maybe the swarm/visualization is the important part, not local-only
+3943:- Simplify the "swarm" to single-agent with visible thinking
+3949:## User
+3955:## Assistant (Plan · minimax-m2.5-free · 43.2s)
+3975:3. Simplify the architecture - no heavy swarm, maybe single agent with visible thinking
+3979:**The Constellation System** (simplified for ARM64):
+3983:4. Swarm: Maybe show multiple "thought branches" from a single agent
+4010:- Constellation visualization showing thought processes as nodes and branches
+4016:## Project: "Constellation" - Visual AI on Orange Pi AIPro
+4025:│  │  - Constellation visualization                   │    │
+4086:2. **Build constellation visualization**
+4111:### Phase 4: Swarm/Swarm-Lite (Week 4-5)
+4122:   - Constellation nodes persist across conversation
+4153:## User
+4159:## Assistant (Plan · minimax-m2.5-free · 30.7s)
+4659:## Assistant (Plan · minimax-m2.5-free · 36.8s)
+4713:These would actually run your full vision (swarm, voice, visualization) smoothly.
+4750:- Build the constellation UI yourself  
+4758:## User
+4764:## Assistant (Plan · minimax-m2.5-free · 23.4s)
+4826:## User
+4832:## Assistant (Plan · minimax-m2.5-free · 18.2s)
+4887:- Build the full constellation UI + voice
+4909:3. **Full constellation UI + voice** on your custom web interface
+4913:- The constellation visualization you wanted
+4926:## User
+4932:## Assistant (Plan · minimax-m2.5-free · 12.3s)
+5138:## Assistant (Plan · minimax-m2.5-free · 26.4s)
+5201:This gives you visible chain-of-thought (the "thinking" you see in constellation) while keeping it buildable.
+5207:## User
+5213:## Assistant (Plan · minimax-m2.5-free · 31.7s)
+5231:| **Storage (SSD/eMMC)** | Long-term memory | The filing cabinet |
+5273:## User
+5279:## Assistant (Plan · minimax-m2.5-free · 29.1s)
+5334:4. Build your constellation UI/web interface separately on Orange Pi
+5339:- Full constellation + voice UI
+5345:## User
+5351:## Assistant (Plan · minimax-m2.5-free · 18.8s)
+5389:- Constellation visualization
+5397:- The constellation UI you want
+5412:## User
+5418:## Assistant (Plan · minimax-m2.5-free · 14.7s)
+5440:- **Pros:** Smart AI + full constellation UI + voice
+5462:- Routes to cloud, displays response in constellation
+5471:- Constellation UI (visualization you wanted)
+5480:- The constellation visualization  
+5488:## User
+5494:## Assistant (Plan · minimax-m2.5-free · 14.2s)
+5555:## User
+5561:## Assistant (Plan · minimax-m2.5-free · 29.8s)
+5568:1. User wants to build a visual AI system (like VoiceTree but with constellation theme)
+5570:3. Want to see swarm/agents working visually
+5574:7. Wants swarm for smarter results
+5595:# Consolidated Plan: "Constellation" - Visual AI System
+5602:- **Constellation visualization** - See agents thinking (star-themed)
+5604:- **Swarm visibility** - Watch multiple "thought paths" branch and resolve
+5627:│  │  Constellation   │  │  Voice Handler              │ │
+5637:│  │  - Constellation updates                         │  │
+5656:| **Constellation UI** | Visualizes "thinking" as star branches | HTML/Canvas/JS |
+5685:### Phase 2: Constellation UI (Week 2-3)
+5700:### Phase 5: Swarm Visualization (Week 4-5)
+5703:- Persist constellation across chat

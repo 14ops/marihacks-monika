@@ -1,0 +1,172 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "54f43369-5c91-49e1-bc05-c8e06e255428")
+	(paper "A3")
+	(title_block
+		(title "Coral TPU and Storage")
+		(date "2026/03/26")
+		(rev "2.0")
+		(comment 1 "Icarus v2.0 - ADR-003 Three-Brain Architecture")
+		(comment 2 "shihabelal14@gmail.com")
+		(comment 3 "just-monika")
+	)
+	(lib_symbols)
+
+	(text "Coral TPU & Storage Interfaces"
+		(exclude_from_sim no)
+		(at 30 20 0)
+		(effects
+			(font (size 3.81 3.81))
+			(justify left bottom)
+		)
+		(uuid "10ee56fa-bc92-497f-b070-ea8ebaf7850f")
+	)
+	(text "--- Google Coral USB Accelerator (4 TOPS) ---"
+		(exclude_from_sim no)
+		(at 30 35 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "7b11536a-f5b2-414c-80ef-94fba05eb860")
+	)
+	(text "J29 (USB-A Receptacle) - Coral dongle socket"
+		(exclude_from_sim no)
+		(at 35 43 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "52a88e81-2e70-4146-83fa-54bcbbb8df81")
+	)
+	(text "USB 2.0 HS (480 Mbps), 90 ohm differential"
+		(exclude_from_sim no)
+		(at 35 49 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "6ee66b73-7b36-4c9a-a21f-9f643be7e4ab")
+	)
+	(global_label "USB_DP"
+		(shape bidirectional)
+		(at 35 60 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "27bff909-02f6-4eb3-bb0b-0f154b970700")
+		(property "Intersheetref" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+	)
+	(global_label "USB_DN"
+		(shape bidirectional)
+		(at 35 66 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "c425fe69-fe60-4fec-b26e-07b7105d00a9")
+		(property "Intersheetref" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+	)
+	(global_label "+5V"
+		(shape input)
+		(at 35 76 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "8a34547d-9ffb-40a7-a227-225cb1aee733")
+		(property "Intersheetref" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+	)
+	(global_label "GND"
+		(shape input)
+		(at 35 82 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "97f121c7-35fa-4adc-9846-a4cf8702d41f")
+		(property "Intersheetref" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+	)
+	(text "ESD Protection: D8, D9 (USBLC6-2SC6)"
+		(exclude_from_sim no)
+		(at 35 94 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "8c0d1c99-20c1-4110-b253-be4b4c5187c1")
+	)
+	(text "--- eMMC Storage (8GB) ---"
+		(exclude_from_sim no)
+		(at 30 112 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "e2d369ac-96ac-4250-b485-1c9284bbd50f")
+	)
+	(text "U31 (THGBMJG6C1LBAB7) - eMMC 5.1, SPI fallback"
+		(exclude_from_sim no)
+		(at 35 120 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "12630d5c-b1e8-4907-adf5-aa60fe8886a2")
+	)
+	(text "Ferrite beads: FB20, FB21 (120R) on data lines"
+		(exclude_from_sim no)
+		(at 35 126 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "b86934ba-dc3b-420b-aa59-d824ae5000d0")
+	)
+	(text "--- MicroSD Card ---"
+		(exclude_from_sim no)
+		(at 30 144 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "c6f74750-76f2-48fc-9de9-970547116854")
+	)
+	(text "J30 - SDIO/SPI interface for user data, ML models"
+		(exclude_from_sim no)
+		(at 35 152 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "38571440-b529-4830-9740-87fb785f7977")
+	)
+	(global_label "+3V3"
+		(shape input)
+		(at 35 164 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "d7453b74-1f73-46e9-8e9e-5cc932898cd1")
+		(property "Intersheetref" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+	)
+)

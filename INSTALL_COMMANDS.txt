@@ -1,0 +1,94 @@
+# Just Monika - Installation & Setup Commands
+# Run these commands in PowerShell as Administrator
+
+# ============================================
+# PREREQUISITES
+# ============================================
+
+# 1. Install Docker Desktop (if not installed)
+# Download from: https://www.docker.com/products/docker-desktop
+
+# 2. Enable WSL2 and install Ubuntu (if not done)
+# Run in PowerShell as Admin:
+wsl --install -d Ubuntu
+
+# 3. Start Docker Desktop and ensure it's running
+# (Open Docker Desktop app and wait for it to show "Engine running")
+
+# ============================================
+# PULL AI MODELS (Required)
+# ============================================
+
+# Navigate to the Docker deploy directory
+cd C:\Users\Seth\just-monika\just-monika\deploy\docker
+
+# Pull the main AI model (llama3.1:8b - ~4.9GB)
+docker exec docker-ollama-1 ollama pull llama3.1:8b
+
+# Pull the auxiliary AI model (phi3:mini - ~2GB)
+docker exec docker-ollama-1 ollama pull phi3:mini
+
+# ============================================
+# BUILD AND START CONTAINERS
+# ============================================
+
+# Build the Docker images
+docker compose build
+
+# Start all services (Ollama + Monika)
+docker compose up -d
+
+# ============================================
+# VERIFY SETUP
+# ============================================
+
+# Check container status
+docker compose ps
+
+# View Monika logs (to see AI working)
+docker logs -f docker-monika-1
+
+# View Ollama logs
+docker logs -f docker-ollama-1
+
+# Check available models
+docker exec docker-ollama-1 ollama list
+
+# ============================================
+# USEFUL COMMANDS
+# ============================================
+
+# Stop all containers
+docker compose down
+
+# Restart containers
+docker compose restart
+
+# Rebuild and restart (after code changes)
+docker compose up -d --build
+
+# View all logs
+docker compose logs
+
+# Access Ollama API directly from host
+# http://localhost:11434/api/tags
+
+# ============================================
+# TROUBLESHOOTING
+# ============================================
+
+# If containers won't start, check Docker Desktop is running
+# If models won't download, check internet connection
+
+# Reset everything:
+docker compose down -v
+docker compose up -d --build
+
+# ============================================
+# WHAT THIS SETUP DOES
+# ============================================
+
+# 1. Ollama container: Runs AI models locally (llama3.1:8b, phi3:mini)
+# 2. Monika container: Runs Just Monika AI assistant
+# 3. Monika sends periodic queries to Ollama every 30 seconds
+# 4. Watch logs to see the AI "thinking" and responding

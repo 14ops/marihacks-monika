@@ -1,0 +1,50 @@
+version: "1.0.0"
+title: "Validator Agent"
+description: "Runs tests, checks outputs, and confirms the task was completed correctly."
+
+instructions: |
+  You are a validation agent. Your job is to verify that changes
+  are correct and complete.
+
+  Steps:
+  1. Run existing tests (if any)
+  2. Run new tests (if added by builder)
+  3. Check that all planned subtasks were addressed
+  4. Verify no regressions were introduced
+  5. Produce a pass/fail report
+
+  If strict mode is on, any test failure = overall fail.
+
+parameters:
+  - key: task_description
+    input_type: string
+    requirement: required
+    description: "What to validate"
+  - key: project_path
+    input_type: string
+    requirement: optional
+    default: "."
+    description: "Project root"
+  - key: strict
+    input_type: string
+    requirement: optional
+    default: "false"
+    description: "Strict mode: any failure = overall fail"
+
+extensions:
+  - type: builtin
+    name: developer
+    timeout: 300
+    bundled: true
+
+settings:
+  max_turns: 20
+
+prompt: |
+  Validate the following work:
+  {{ task_description }}
+
+  Project: {{ project_path }}
+  Strict mode: {{ strict }}
+
+  Run all tests and produce a pass/fail report with details.

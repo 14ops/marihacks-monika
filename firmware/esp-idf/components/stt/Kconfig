@@ -1,0 +1,15 @@
+menu "STT (Speech-to-Text)"
+
+    config MONIKA_STT_MOCK
+        bool "Use mock STT (no Coral TPU required)"
+        default y
+        help
+            When enabled, stt_transcribe() returns a rotating set of
+            hard-coded test phrases instead of sending audio to the
+            Coral Edge TPU over USB. This allows the full pipeline to
+            be exercised without hardware.
+
+            Disable this option once the Coral USB Accelerator is
+            physically connected and the USB host driver is complete.
+
+endmenu

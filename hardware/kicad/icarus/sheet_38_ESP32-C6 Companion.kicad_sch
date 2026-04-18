@@ -1,0 +1,158 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "9270bffc-383e-4baa-b729-77e7394d6853")
+	(paper "A3")
+	(title_block
+		(title "ESP32-C6 WiFi BLE Companion")
+		(date "2026/03/26")
+		(rev "2.0")
+		(comment 1 "Icarus v2.0 - ADR-003 Three-Brain Architecture")
+		(comment 2 "shihabelal14@gmail.com")
+		(comment 3 "just-monika")
+	)
+	(lib_symbols)
+
+	(text "ESP32-C6-MINI-1 WiFi 6 + BLE 5.3 Companion"
+		(exclude_from_sim no)
+		(at 30 20 0)
+		(effects
+			(font (size 3.81 3.81))
+			(justify left bottom)
+		)
+		(uuid "090560b7-df3b-4366-aa33-6f663d9da59b")
+	)
+	(text "U25 - Network offload, BLE link layer, OTA bridge"
+		(exclude_from_sim no)
+		(at 30 28 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "cda3df9d-0a26-4cc8-9f6d-11d8f9d87972")
+	)
+	(text "--- SPI Slave Interface to P4 ---"
+		(exclude_from_sim no)
+		(at 30 40 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "f7b40e1c-d990-4a25-a794-638871d34686")
+	)
+	(global_label "SPI3_MOSI"
+		(shape input)
+		(at 35 50 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "b28bbd95-a6e6-4857-b438-7d24a6452fef")
+		(property "Intersheetref" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+	)
+	(global_label "SPI3_MISO"
+		(shape output)
+		(at 35 56 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "dc478991-9dbc-4b66-80b9-0e348a788416")
+		(property "Intersheetref" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+	)
+	(global_label "SPI3_CLK"
+		(shape input)
+		(at 35 62 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "d029ea9f-9dfb-4947-8e59-07d1233a6bbe")
+		(property "Intersheetref" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+	)
+	(global_label "SPI3_CS_C6"
+		(shape input)
+		(at 35 68 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "479ed7b2-903c-49e9-ac32-ee450f90ca2a")
+		(property "Intersheetref" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+	)
+	(text "--- Power ---"
+		(exclude_from_sim no)
+		(at 30 82 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "e19a4bf7-7ece-493c-87fb-b3bda9a414a9")
+	)
+	(global_label "+3V3"
+		(shape input)
+		(at 35 92 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "f8570619-addc-41a9-aff4-b4bc87450add")
+		(property "Intersheetref" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+	)
+	(global_label "GND"
+		(shape input)
+		(at 35 98 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "05701731-7e1a-4e57-8e25-b3c1d13a5378")
+		(property "Intersheetref" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+	)
+	(text "Decoupling: C230, C231 (100nF)"
+		(exclude_from_sim no)
+		(at 30 112 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "f7d376e9-b985-4b2f-b4f1-952b46189ab1")
+	)
+	(text "Crystal: Y5 (40MHz)"
+		(exclude_from_sim no)
+		(at 30 120 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "554f9ba7-dd72-4d77-a563-a3062c1f7250")
+	)
+	(text "Antenna keepout: 20x20mm clear zone"
+		(exclude_from_sim no)
+		(at 30 130 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "30c4f538-1408-4662-905b-7a58be908436")
+	)
+)

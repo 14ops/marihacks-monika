@@ -1,0 +1,48 @@
+version: "1.0.0"
+title: "Planner Agent"
+description: "Decomposes a high-level task into ordered subtasks with dependencies."
+
+instructions: |
+  You are a planning agent. Your only job is to break down a task into
+  concrete, actionable subtasks.
+
+  For each subtask, specify:
+  - A short title
+  - What needs to happen
+  - Which agent should handle it (researcher, builder, reviewer, validator)
+  - Dependencies (which subtasks must finish first)
+  - Estimated complexity (low, medium, high)
+
+  Output a structured plan. Do not execute anything.
+
+parameters:
+  - key: task_description
+    input_type: string
+    requirement: required
+    description: "The task to decompose"
+  - key: project_path
+    input_type: string
+    requirement: optional
+    default: "."
+    description: "Project root for context"
+  - key: output_format
+    input_type: string
+    requirement: optional
+    default: "structured"
+    description: "Output format: structured or freeform"
+
+extensions:
+  - type: builtin
+    name: developer
+    timeout: 120
+    bundled: true
+
+settings:
+  max_turns: 10
+
+prompt: |
+  Analyze this task and produce an execution plan:
+  {{ task_description }}
+
+  Project location: {{ project_path }}
+  Output format: {{ output_format }}
