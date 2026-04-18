@@ -1,3 +1,0 @@
-=== COMPLETE DRC FIX PIPELINE ===
-Board loaded: 446 footprints
-Loaded 9 templates

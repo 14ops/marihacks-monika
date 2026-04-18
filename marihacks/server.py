@@ -224,42 +224,4 @@ async def chat(body: ChatIn) -> dict[str, Any]:
             emotion_confidence=resp.emotion_confidence,
         )
     )
-    await BUS.publish(make_event("pipeline_end"))
-
-    return {
-        "text": resp.text,
-        "effort_score": resp.effort_score,
-        "emotion": resp.emotion,
-        "emotion_confidence": resp.emotion_confidence,
-        "tokens_used": resp.tokens_used,
-        "latency_ms": resp.latency_ms,
-    }
-
-
-@app.post("/vault/reindex")
-async def vault_reindex() -> dict[str, Any]:
-    if not STATE.indexer:
-        raise HTTPException(400, "no vault configured. POST /vault/path first")
-    chunks = await asyncio.to_thread(STATE.indexer.full_reindex)
-    return {"chunks": chunks}
-
-
-@app.post("/vault/path")
-async def vault_set_path(body: VaultPathIn) -> dict[str, Any]:
-    return await _start_vault(body.path)
-
-
-@app.websocket("/ws")
-async def ws(ws: WebSocket) -> None:
-    await ws.accept()
-    await ws.send_json(make_event("connected", server="monika-marihacks"))
-    async with BUS.subscribe() as queue:
-        try:
-            while True:
-                event = await queue.get()
-                await ws.send_json(event)
-        except WebSocketDisconnect:
-            return
-        except Exception as e:
-            logger.warning("ws error: %s", e)
-            return
+    await BUS.publish(make_ev

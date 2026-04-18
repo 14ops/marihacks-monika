@@ -129,14 +129,4 @@ marihacks/
 
 - Skip `autoSyncVault`, point the plugin at a hardcoded vault path.
 - Drop the emotion classifier arc; two-agent demo still reads well.
-- If Ollama is flaky, switch `MONIKA_AUX_MODEL` to `qwen2.5:3b` for faster classification.
-
-## Track mapping for the judge panel
-
-- Track 1: agents use `memory_search` plus vault retrieval tools.
-- Track 2: Obsidian vault is the real-world data integration; the plugin is the user surface.
-- Track 3: four coordinated agents rendered as a live constellation.
-
-## License
-
-MIT.
+- If Ollama is fl

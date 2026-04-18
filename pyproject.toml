@@ -37,5 +37,4 @@ target-version = "py311"
 asyncio_mode = "auto"
 
 [build-system]
-requires = ["setuptools>=68.0"]
-build-backend = "setuptools.build_meta"
+requires = ["setuptools>=68.0"

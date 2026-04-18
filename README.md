@@ -1,51 +1,46 @@
-# Just Monika
+# Just Monika — MariHacks 2026 submission
 
-**Anti-laziness AI companion** on a modular Icarus v2 motherboard.
+Multi-agent AI companion that watches your Obsidian vault, remembers what you write, and replies through a live constellation UI.
 
-Unlike commercial AIs that spoon-feed you answers, Monika pushes you
-to think for yourself. 100% local, zero data sent to the cloud.
+## Tracks hit
 
-## Architecture
+- **Agent Builder** — Monika is a persona agent built on a custom swarm runtime (monika/core/swarm.py)
+- **Multi-Agent** — persona, reasoning_validator, emotion_classifier, fact_extractor, memory all run as distinct agents with handoffs
+- **Real-World AI** — runs fully local on Ollama, indexes a real Obsidian vault, streams tool calls as observable events
 
-Local LLM swarm with specialized agents:
+## What is in here
 
-- **Monika Persona** — Main character, Socratic method
-- **Reasoning Validator** — Evaluates the user's research effort
-- **Emotion Classifier** — Adapts tone based on emotional state
-- **Memory Manager** — Long-term memory with local RAG
+```
+marihacks/          FastAPI bridge + WebSocket event bus + Obsidian plugin
+  server.py         /ws endpoint, REST chat, vault indexer bootstrap
+  events.py         EventBus with cross-thread publish_sync
+  event_tracer.py   Hooks agent handoffs + memory hits into the bus
+  vault.py          Watchdog indexer, chunks notes into ChromaDB
+  constellation.html Standalone visual demo (replay or live WS)
+  plugin/           Obsidian plugin source (TypeScript)
+  demo_vault/       Sample vault for zero-setup demos
+  demo_events.jsonl 20 captured events from a real Ollama run
 
-Runs on **MonikaOS**, a custom Linux distro optimized for local AI inference.
-
-## Quick Start
-
-```bash
-# Prerequisites: Ollama installed with models
-ollama pull llama3.1:8b
-ollama pull phi3:mini
-
-# Install
-pip install -e .
-
-# Run
-monika
-
-# Builder mode (true action-taking agent)
-monika-agent "Build a CLI todo app with tests" --workspace ./sandbox
+monika/             The agent swarm
+  core/swarm.py     Lightweight OpenAI-compatible swarm
+  agents/           persona, reasoning_validator, emotion_classifier
+  memory/store.py   ChromaDB + Ollama embeddings RAG
 ```
 
-## Stack
+## Running it
 
-| Layer | Technology |
-|--------|--------|
-| LLM Inference | llama.cpp / Ollama |
-| Orchestration | Custom Swarm (Python) |
-| STT | whisper.cpp |
-| TTS | Piper |
-| Memory | Local ChromaDB |
-| OS | MonikaOS (Buildroot) |
-| Hardware | Icarus v2 (ARM64) |
+Prereqs: Ollama with `qwen2.5:1.5b` and `nomic-embed-text` pulled.
 
-## Docs
+```bash
+pip install -r marihacks/requirements.txt
+export MONIKA_VAULT=/path/to/obsidian/vault
+python -m marihacks.server
+```
 
-- [Complete Architecture](ARCHITECTURE.md)
-- [MonikaOS](os/README.md)
+Open http://localhost:8765/viz for the constellation view, or install the plugin from `marihacks/plugin/`.
+
+## Visuals
+
+Static preview of the constellation layout lives at `marihacks/constellation_preview.png`.
+
+The live view animates agent handoffs as particle-flow arcs between star clusters. Memory hits pulse a ring out of the galaxy spiral.

@@ -141,16 +141,4 @@ async def _voice_loop(pipeline: MonikaPipeline, args):
             response = await voice.listen_and_respond()
             if response:
                 print(f"\nMonika > {response.text}")
-                print(f"  [effort: {response.effort_score}/10 | emotion: {response.emotion}]")
-                print()
-        except (EOFError, KeyboardInterrupt):
-            print("\nSee you soon! Keep thinking for yourself. 💚")
-            break
-
-
-def main():
-    asyncio.run(async_main())
-
-
-if __name__ == "__main__":
-    main()
+                print(f"  [effort: {response

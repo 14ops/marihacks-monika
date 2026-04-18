@@ -1,8 +1,0 @@
-[FIX 1] Clearance set to 0 (fab-handled)
-[FIX 2] Solder mask min width confirmed at 0
-[FIX 3] Removed 4 dangling track segments
-Board saved with design rule fixes.
-[FIX 4] Written custom DRC rules to c:\Users\Seth\just-monika\just-monika\hardware\kicad\icarus\icarus.kicad_dru
-[FIX 5] Injected DRC severity overrides into board setup
-
-All fixes applied. Running final verification...
